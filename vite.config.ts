@@ -39,12 +39,14 @@ export default defineConfig({
         ignorePatterns: [
             'vendor/**',
             'node_modules/**',
+            'nativephp/electron/**',
             'public/**',
             'bootstrap/ssr/**',
             'tailwind.config.js',
             'resources/js/actions/**',
             'resources/js/components/ui/*',
             'resources/js/routes/**',
+            'resources/js/wanas/plugins/**',
             'resources/js/wayfinder/**',
         ],
         options: {
@@ -62,8 +64,12 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            'nativephp/electron/**',
+            'public/wanas/**',
             'resources/js/components/ui/*',
+            'resources/js/wanas/plugins/**',
             'resources/views/mail/*',
+            'resources/views/vendor/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

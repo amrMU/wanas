@@ -7,21 +7,17 @@ interface Props {
 }
 
 export default function AppLayout({ children }: Props) {
-  useEffect(() => {
+    useEffect(() => {
         void import('../../wanas/js/ui.js');
     }, []);
 
     return (
         <div className="wn-app">
-
             <Sidebar />
 
-            <main className="wn-workspace">
-                {children}
-            </main>
+            <main className="wn-workspace">{children}</main>
 
             <Footer />
-
         </div>
-   );
+    );
 }

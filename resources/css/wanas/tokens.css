@@ -9,7 +9,8 @@
     --wn-soft: #e7eee5;
     --wn-gold: #d8bd83;
     --wn-radius: 16px;
-    --bs-body-font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --bs-body-font-family:
+        'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
     --bs-body-color: var(--wn-ink);
     --bs-body-bg: var(--wn-background);
 }

@@ -13,8 +13,12 @@ $(function () {
         const $choice = $(this);
         const $group = $choice.closest('[data-ui-choice-group]');
 
-        $group.find('[data-ui-choice]').removeClass('active')
+        $group
+            .find('[data-ui-choice]')
+            .removeClass('active')
             .attr('aria-pressed', 'false');
         $choice.addClass('active').attr('aria-pressed', 'true');
     });
 });
+
+export {};

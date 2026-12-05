@@ -1,65 +1,194 @@
 @media (min-width: 1450px) {
-    .wn-app { grid-template-columns: 250px minmax(0, 1fr); }
-    .wn-content { padding: 32px 40px; }
-    .wn-hero { min-height: 220px; }
-    .wn-prayer-card { padding: 18px 10px; }
-    .wn-reader-grid { grid-template-columns: 240px minmax(0, 1fr); }
+    .wn-app {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+    .wn-content {
+        padding: 32px 40px;
+    }
+    .wn-hero {
+        min-height: 220px;
+    }
+    .wn-prayer-card {
+        padding: 18px 10px;
+    }
+    .wn-reader-grid {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
 }
 @media (max-width: 1000px) {
-    .wn-app { grid-template-columns: 193px minmax(0, 1fr); }
-    .wn-sidebar { padding-inline: 12px; }
-    .wn-content { padding: 20px; }
-    .wn-prayer-time { font-size: 16px; }
-    .wn-reader-grid { grid-template-columns: 155px minmax(0, 1fr); }
+    .wn-app {
+        grid-template-columns: 193px minmax(0, 1fr);
+    }
+    .wn-sidebar {
+        padding-inline: 12px;
+    }
+    .wn-content {
+        padding: 20px;
+    }
+    .wn-prayer-time {
+        font-size: 16px;
+    }
+    .wn-reader-grid {
+        grid-template-columns: 155px minmax(0, 1fr);
+    }
 }
 @media (max-width: 800px) {
-    .wn-app { grid-template-columns: 64px minmax(0, 1fr); }
-    .wn-sidebar { padding: 18px 8px; }
-    .wn-brand { margin: 0 auto 26px; }
-    .wn-logo { width: 42px; height: 42px; }
-    .wn-brand-copy, .wn-nav-heading, .wn-nav-link span, .wn-sidebar-note { display: none; }
-    .wn-nav-link { padding: 12px; justify-content: center; }
-    .wn-topbar { padding-inline: 15px; }
-    .wn-content { padding: 17px; }
-    .wn-player { padding-inline: 12px; gap: 9px; }
-    .wn-player-volume { flex: none; }
+    .wn-app {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .wn-sidebar {
+        padding: 18px 8px;
+    }
+    .wn-brand {
+        margin: 0 auto 26px;
+    }
+    .wn-logo {
+        width: 42px;
+        height: 42px;
+    }
+    .wn-brand-copy,
+    .wn-nav-heading,
+    .wn-nav-link span,
+    .wn-sidebar-note {
+        display: none;
+    }
+    .wn-nav-link {
+        padding: 12px;
+        justify-content: center;
+    }
+    .wn-topbar {
+        padding-inline: 15px;
+    }
+    .wn-content {
+        padding: 17px;
+    }
+    .wn-player {
+        padding-inline: 12px;
+        gap: 9px;
+    }
+    .wn-player-volume {
+        flex: none;
+    }
 }
 @media (max-width: 590px) {
-    .wn-content { padding: 13px; }
-    .wn-app { grid-template-columns: 54px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 65px; }
-    .wn-sidebar { padding-inline: 5px; }
-    .wn-logo { width: 36px; height: 36px; }
-    .wn-nav-link { padding: 9px; }
-    .wn-page-heading h1 { font-size: 21px; }
-    .wn-date, .wn-player-volume, .wn-topbar-city, .wn-hero-art, .wn-player-controls .wn-icon-btn { display: none; }
-    .wn-hero { padding: 18px; }
-    .wn-prayer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .wn-home-bottom, .wn-radio-grid, .wn-reader-grid, .wn-settings-grid { grid-template-columns: 1fr; }
-    .wn-reader-paper { padding: 8px; }
-    .wn-reader-inner { padding: 14px 10px; }
-    .wn-reader-tools { grid-template-columns: 1fr 1fr; }
-    .wn-radio-feature { padding: 13px; gap: 10px; }
-    .wn-radio-feature .wn-icon-tile { width: 50px; height: 50px; font-size: 24px; }
-    .wn-week { grid-template-columns: repeat(4, 1fr); }
+    .wn-content {
+        padding: 13px;
+    }
+    .wn-app {
+        grid-template-columns: 54px minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) 65px;
+    }
+    .wn-sidebar {
+        padding-inline: 5px;
+    }
+    .wn-logo {
+        width: 36px;
+        height: 36px;
+    }
+    .wn-nav-link {
+        padding: 9px;
+    }
+    .wn-page-heading h1 {
+        font-size: 21px;
+    }
+    .wn-date,
+    .wn-player-volume,
+    .wn-topbar-city,
+    .wn-hero-art,
+    .wn-player-controls .wn-icon-btn {
+        display: none;
+    }
+    .wn-hero {
+        padding: 18px;
+    }
+    .wn-prayer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wn-home-bottom,
+    .wn-radio-grid,
+    .wn-reader-grid,
+    .wn-settings-grid {
+        grid-template-columns: 1fr;
+    }
+    .wn-reader-paper {
+        padding: 8px;
+    }
+    .wn-reader-inner {
+        padding: 14px 10px;
+    }
+    .wn-reader-tools {
+        grid-template-columns: 1fr 1fr;
+    }
+    .wn-radio-feature {
+        padding: 13px;
+        gap: 10px;
+    }
+    .wn-radio-feature .wn-icon-tile {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    .wn-week {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 /* Fit the everyday desktop launch window without shrinking the entire UI. */
 @media (min-width: 801px) and (max-height: 780px) {
-    .wn-content { padding-block: 15px 19px; }
-    .wn-page-heading { margin-bottom: 13px; }
-    .wn-page-heading h1 { font-size: 23px; }
-    .wn-hero { min-height: 157px; padding: 15px 25px; }
-    .wn-hero-art { height: 123px; }
-    .wn-section-heading { margin: 12px 0 8px; }
-    .wn-prayer-card { padding: 9px 7px; }
-    .wn-home-bottom { margin-top: 11px; }
-    .wn-home-bottom .wn-card { padding: 12px 15px; }
-    .wn-home-bottom .wn-station-row { padding: 6px 0; }
-    .wn-home-bottom .wn-icon-tile { width: 36px; height: 36px; }
-    .wn-home-bottom .wn-verse { margin: 3px 0; font-size: 22px; }
-    .wn-reader-inner { padding: 15px 18px; min-height: 290px; }
-    .wn-surah-title { margin-bottom: 11px; }
-    .wn-quran-text { font-size: 27px; line-height: 1.95; }
-    .wn-reader-footer { margin-top: 10px; }
-    .wn-reader-tools .wn-card { padding: 12px; }
+    .wn-content {
+        padding-block: 15px 19px;
+    }
+    .wn-page-heading {
+        margin-bottom: 13px;
+    }
+    .wn-page-heading h1 {
+        font-size: 23px;
+    }
+    .wn-hero {
+        min-height: 157px;
+        padding: 15px 25px;
+    }
+    .wn-hero-art {
+        height: 123px;
+    }
+    .wn-section-heading {
+        margin: 12px 0 8px;
+    }
+    .wn-prayer-card {
+        padding: 9px 7px;
+    }
+    .wn-home-bottom {
+        margin-top: 11px;
+    }
+    .wn-home-bottom .wn-card {
+        padding: 12px 15px;
+    }
+    .wn-home-bottom .wn-station-row {
+        padding: 6px 0;
+    }
+    .wn-home-bottom .wn-icon-tile {
+        width: 36px;
+        height: 36px;
+    }
+    .wn-home-bottom .wn-verse {
+        margin: 3px 0;
+        font-size: 22px;
+    }
+    .wn-reader-inner {
+        padding: 15px 18px;
+        min-height: 290px;
+    }
+    .wn-surah-title {
+        margin-bottom: 11px;
+    }
+    .wn-quran-text {
+        font-size: 27px;
+        line-height: 1.95;
+    }
+    .wn-reader-footer {
+        margin-top: 10px;
+    }
+    .wn-reader-tools .wn-card {
+        padding: 12px;
+    }
 }
