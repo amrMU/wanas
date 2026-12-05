@@ -1,0 +1,26 @@
+:root {
+    --wn-background: #f4f2ed;
+    --wn-surface: #ffffff;
+    --wn-ink: #233831;
+    --wn-muted: #68776e;
+    --wn-line: #e5e7df;
+    --wn-brand: #285a49;
+    --wn-brand-deep: #173b31;
+    --wn-soft: #e7eee5;
+    --wn-gold: #d8bd83;
+    --wn-radius: 16px;
+    --bs-body-font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+    --bs-body-color: var(--wn-ink);
+    --bs-body-bg: var(--wn-background);
+}
+[data-bs-theme='dark'] {
+    --wn-background: #182720;
+    --wn-surface: #22372c;
+    --wn-ink: #e8f0e8;
+    --wn-muted: #a8b9ae;
+    --wn-line: #384c40;
+    --wn-brand: #a6c8ac;
+    --wn-soft: #30483a;
+    --bs-body-color: var(--wn-ink);
+    --bs-body-bg: var(--wn-background);
+}
