@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            إذاعات القرآن | وَنَس
+        </title>
+        <link href="assets/plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+        <link href="assets/plugins/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet"/>
+        <link href="assets/css/app.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div class="wn-app">
+            <aside class="wn-sidebar">
+                <a class="wn-brand" href="index.html">
+                    <span class="wn-logo">
+                        <i aria-hidden="true" class="bi bi-moon-stars">
+                        </i>
+                    </span>
+                    <span class="wn-brand-copy">
+                        <span class="wn-brand-name">
+                            وَنَس
+                        </span>
+                        <span class="wn-brand-caption d-block">
+                            رفيقك إلى الطمأنينة
+                        </span>
+                    </span>
+                </a>
+                <div class="wn-nav-heading">
+                    مساحتك اليومية
+                </div>
+                <nav aria-label="القائمة الرئيسية" class="wn-nav">
+                    <a aria-label="اليوم" class="wn-nav-link" href="index.html" title="اليوم">
+                        <i aria-hidden="true" class="bi bi-house-door">
+                        </i>
+                        <span>
+                            اليوم
+                        </span>
+                    </a>
+                    <a aria-label="مواقيت الصلاة" class="wn-nav-link" href="prayers.html" title="مواقيت الصلاة">
+                        <i aria-hidden="true" class="bi bi-clock">
+                        </i>
+                        <span>
+                            مواقيت الصلاة
+                        </span>
+                    </a>
+                    <a aria-current="page" aria-label="إذاعات القرآن" class="wn-nav-link active" href="radio.html" title="إذاعات القرآن">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                        <span>
+                            إذاعات القرآن
+                        </span>
+                    </a>
+                    <a aria-label="المصحف الكريم" class="wn-nav-link" href="quran.html" title="المصحف الكريم">
+                        <i aria-hidden="true" class="bi bi-book">
+                        </i>
+                        <span>
+                            المصحف الكريم
+                        </span>
+                    </a>
+                    <a aria-label="الورد اليومي" class="wn-nav-link" href="wird.html" title="الورد اليومي">
+                        <i aria-hidden="true" class="bi bi-bookmark-heart">
+                        </i>
+                        <span>
+                            الورد اليومي
+                        </span>
+                    </a>
+                    <a aria-label="الإعدادات" class="wn-nav-link" href="settings.html" title="الإعدادات">
+                        <i aria-hidden="true" class="bi bi-gear">
+                        </i>
+                        <span>
+                            الإعدادات
+                        </span>
+                    </a>
+                </nav>
+                <div class="wn-sidebar-bottom">
+                    <div class="wn-sidebar-note">
+                        <i aria-hidden="true" class="bi bi-heart">
+                        </i>
+                        لحظة سكينة
+                        <small>
+                            اجعل للقرآن نصيبًا من يومك.
+                        </small>
+                    </div>
+                    <div class="wn-nav-heading mb-0">
+                        Wanas · UI 1.0
+                    </div>
+                </div>
+            </aside>
+            <main class="wn-workspace">
+                <header class="wn-topbar">
+                    <div class="fw-bold">
+                        إذاعات القرآن
+                    </div>
+                    <div class="wn-topbar-actions">
+                        <span class="wn-caption wn-topbar-city">
+                            <i aria-hidden="true" class="bi bi-geo-alt">
+                            </i>
+                            القاهرة، مصر
+                        </span>
+                        <button aria-label="تبديل المظهر" aria-pressed="false" class="wn-icon-btn" data-ui-theme-toggle="" title="تبديل المظهر" type="button">
+                            <i aria-hidden="true" class="bi bi-moon-stars">
+                            </i>
+                        </button>
+                        <a aria-label="الإعدادات" class="wn-icon-btn" href="settings.html">
+                            <i aria-hidden="true" class="bi bi-gear">
+                            </i>
+                        </a>
+                    </div>
+                </header>
+                <div class="wn-content">
+                    <header class="wn-page-heading">
+                        <div>
+                            <h1>
+                                إذاعات القرآن الكريم
+                            </h1>
+                            <div class="wn-muted">
+                                استمع إلى إذاعات القرآن من مختلف أنحاء العالم.
+                            </div>
+                        </div>
+                    </header>
+                    <div class="wn-radio-feature">
+                        <span class="wn-icon-tile">
+                            <i aria-hidden="true" class="bi bi-broadcast-pin">
+                            </i>
+                        </span>
+                        <div class="flex-grow-1">
+                            <span class="wn-chip">
+                                مصر · محطة مميزة
+                            </span>
+                            <h2 class="wn-title mt-2">
+                                إذاعة القرآن الكريم من القاهرة
+                            </h2>
+                            <div class="wn-caption mt-1">
+                                تلاوات وبرامج قرآنية على مدار اليوم
+                            </div>
+                        </div>
+                        <button aria-label="تشغيل إذاعة القاهرة" class="wn-play" data-action="play-cairo" type="button">
+                            <i aria-hidden="true" class="bi bi-play-fill">
+                            </i>
+                        </button>
+                    </div>
+                    <div class="wn-form mb-3">
+                        <label class="visually-hidden" for="station-search">
+                            البحث
+                        </label>
+                        <input class="form-control" data-bind="station-search" id="station-search" placeholder="ابحث عن إذاعة أو دولة..." type="search"/>
+                    </div>
+                    <div class="wn-filter-bar" data-ui-choice-group="">
+                        <button aria-pressed="true" class="wn-filter active" data-country="all" data-ui-choice="" type="button">
+                            الكل
+                        </button>
+                        <button aria-pressed="false" class="wn-filter" data-country="eg" data-ui-choice="" type="button">
+                            مصر
+                        </button>
+                        <button aria-pressed="false" class="wn-filter" data-country="sa" data-ui-choice="" type="button">
+                            السعودية
+                        </button>
+                        <button aria-pressed="false" class="wn-filter" data-country="kw" data-ui-choice="" type="button">
+                            الكويت
+                        </button>
+                        <button aria-pressed="false" class="wn-filter" data-country="ae" data-ui-choice="" type="button">
+                            الإمارات
+                        </button>
+                        <button aria-pressed="false" class="wn-filter" data-country="other" data-ui-choice="" type="button">
+                            دول أخرى
+                        </button>
+                    </div>
+                    <div class="wn-radio-grid">
+                        <article class="wn-station-row" data-station-id="cairo">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة القرآن الكريم من القاهرة
+                                </div>
+                                <div class="wn-caption">
+                                    مصر · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                        <article class="wn-station-row" data-station-id="makkah">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة القرآن الكريم من مكة
+                                </div>
+                                <div class="wn-caption">
+                                    السعودية · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                        <article class="wn-station-row" data-station-id="kuwait">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة القرآن الكريم الكويت
+                                </div>
+                                <div class="wn-caption">
+                                    الكويت · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                        <article class="wn-station-row" data-station-id="abu-dhabi">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة القرآن الكريم أبوظبي
+                                </div>
+                                <div class="wn-caption">
+                                    الإمارات · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                        <article class="wn-station-row" data-station-id="algeria">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة القرآن الكريم الجزائر
+                                </div>
+                                <div class="wn-caption">
+                                    الجزائر · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                        <article class="wn-station-row" data-station-id="morocco">
+                            <div class="wn-icon-tile">
+                                <i aria-hidden="true" class="bi bi-broadcast">
+                                </i>
+                            </div>
+                            <div class="wn-station-info">
+                                <div class="fw-bold">
+                                    إذاعة محمد السادس للقرآن الكريم
+                                </div>
+                                <div class="wn-caption">
+                                    المغرب · بث إذاعي
+                                </div>
+                            </div>
+                            <button aria-label="تشغيل المحطة" class="wn-icon-btn" data-action="play-station" title="تشغيل المحطة" type="button">
+                                <i aria-hidden="true" class="bi bi-play-fill">
+                                </i>
+                            </button>
+                        </article>
+                    </div>
+                    <p class="wn-caption mt-3">
+                        أسماء محطات للعرض؛ لا توجد روابط بث أو تصفية فعلية في هذه النسخة.
+                    </p>
+                </div>
+            </main>
+            <footer aria-label="معاينة مشغل الصوت" class="wn-player">
+                <div class="wn-player-info">
+                    <span class="wn-icon-tile">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                    </span>
+                    <div class="text-truncate">
+                        <div class="fw-bold text-truncate" data-bind="player-title">
+                            إذاعة القرآن الكريم من القاهرة
+                        </div>
+                        <div class="wn-caption">
+                            <span class="wn-live-dot">
+                            </span>
+                            معاينة المشغل · غير متصل
+                        </div>
+                    </div>
+                </div>
+                <div class="wn-player-controls">
+                    <button aria-label="المحطة السابقة" class="wn-icon-btn" data-action="previous-station" title="المحطة السابقة" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-end-fill">
+                        </i>
+                    </button>
+                    <button aria-label="تشغيل" class="wn-play" data-action="play-radio" type="button">
+                        <i aria-hidden="true" class="bi bi-play-fill">
+                        </i>
+                    </button>
+                    <button aria-label="المحطة التالية" class="wn-icon-btn" data-action="next-station" title="المحطة التالية" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-start-fill">
+                        </i>
+                    </button>
+                </div>
+                <div class="wn-player-volume">
+                    <i aria-hidden="true" class="bi bi-volume-up">
+                    </i>
+                    <input aria-label="مستوى الصوت" data-bind="volume" max="100" min="0" type="range" value="65"/>
+                </div>
+            </footer>
+        </div>
+        <script src="assets/plugins/jquery/jquery.js">
+        </script>
+        <script src="assets/js/ui.js">
+        </script>
+    </body>
+</html>

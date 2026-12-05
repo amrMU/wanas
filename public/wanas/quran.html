@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            المصحف الكريم | وَنَس
+        </title>
+        <link href="assets/plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+        <link href="assets/plugins/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet"/>
+        <link href="assets/css/app.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div class="wn-app">
+            <aside class="wn-sidebar">
+                <a class="wn-brand" href="index.html">
+                    <span class="wn-logo">
+                        <i aria-hidden="true" class="bi bi-moon-stars">
+                        </i>
+                    </span>
+                    <span class="wn-brand-copy">
+                        <span class="wn-brand-name">
+                            وَنَس
+                        </span>
+                        <span class="wn-brand-caption d-block">
+                            رفيقك إلى الطمأنينة
+                        </span>
+                    </span>
+                </a>
+                <div class="wn-nav-heading">
+                    مساحتك اليومية
+                </div>
+                <nav aria-label="القائمة الرئيسية" class="wn-nav">
+                    <a aria-label="اليوم" class="wn-nav-link" href="index.html" title="اليوم">
+                        <i aria-hidden="true" class="bi bi-house-door">
+                        </i>
+                        <span>
+                            اليوم
+                        </span>
+                    </a>
+                    <a aria-label="مواقيت الصلاة" class="wn-nav-link" href="prayers.html" title="مواقيت الصلاة">
+                        <i aria-hidden="true" class="bi bi-clock">
+                        </i>
+                        <span>
+                            مواقيت الصلاة
+                        </span>
+                    </a>
+                    <a aria-label="إذاعات القرآن" class="wn-nav-link" href="radio.html" title="إذاعات القرآن">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                        <span>
+                            إذاعات القرآن
+                        </span>
+                    </a>
+                    <a aria-current="page" aria-label="المصحف الكريم" class="wn-nav-link active" href="quran.html" title="المصحف الكريم">
+                        <i aria-hidden="true" class="bi bi-book">
+                        </i>
+                        <span>
+                            المصحف الكريم
+                        </span>
+                    </a>
+                    <a aria-label="الورد اليومي" class="wn-nav-link" href="wird.html" title="الورد اليومي">
+                        <i aria-hidden="true" class="bi bi-bookmark-heart">
+                        </i>
+                        <span>
+                            الورد اليومي
+                        </span>
+                    </a>
+                    <a aria-label="الإعدادات" class="wn-nav-link" href="settings.html" title="الإعدادات">
+                        <i aria-hidden="true" class="bi bi-gear">
+                        </i>
+                        <span>
+                            الإعدادات
+                        </span>
+                    </a>
+                </nav>
+                <div class="wn-sidebar-bottom">
+                    <div class="wn-sidebar-note">
+                        <i aria-hidden="true" class="bi bi-heart">
+                        </i>
+                        لحظة سكينة
+                        <small>
+                            اجعل للقرآن نصيبًا من يومك.
+                        </small>
+                    </div>
+                    <div class="wn-nav-heading mb-0">
+                        Wanas · UI 1.0
+                    </div>
+                </div>
+            </aside>
+            <main class="wn-workspace">
+                <header class="wn-topbar">
+                    <div class="fw-bold">
+                        المصحف الكريم
+                    </div>
+                    <div class="wn-topbar-actions">
+                        <span class="wn-caption wn-topbar-city">
+                            <i aria-hidden="true" class="bi bi-geo-alt">
+                            </i>
+                            القاهرة، مصر
+                        </span>
+                        <button aria-label="تبديل المظهر" aria-pressed="false" class="wn-icon-btn" data-ui-theme-toggle="" title="تبديل المظهر" type="button">
+                            <i aria-hidden="true" class="bi bi-moon-stars">
+                            </i>
+                        </button>
+                        <a aria-label="الإعدادات" class="wn-icon-btn" href="settings.html">
+                            <i aria-hidden="true" class="bi bi-gear">
+                            </i>
+                        </a>
+                    </div>
+                </header>
+                <div class="wn-content">
+                    <header class="wn-page-heading">
+                        <div>
+                            <h1>
+                                المصحف الكريم
+                            </h1>
+                            <div class="wn-muted">
+                                اقرأ، واستمع، واحتفظ بموضع وردك.
+                            </div>
+                        </div>
+                        <span class="wn-chip">
+                            رواية حفص · نموذج نصي
+                        </span>
+                    </header>
+                    <div class="wn-reader-grid">
+                        <aside class="wn-reader-tools wn-form">
+                            <section class="wn-card">
+                                <h2 class="wn-title mb-3">
+                                    التلاوة
+                                </h2>
+                                <label class="form-label" for="reciter">
+                                    القارئ
+                                </label>
+                                <select class="form-select mb-3" id="reciter">
+                                    <option>
+                                        مشاري العفاسي
+                                    </option>
+                                    <option>
+                                        عبد الباسط عبد الصمد
+                                    </option>
+                                </select>
+                                <button class="btn wn-btn w-100" data-action="play-recitation" type="button">
+                                    <i aria-hidden="true" class="bi bi-play-fill">
+                                    </i>
+                                    استماع
+                                </button>
+                                <div class="wn-caption mt-2">
+                                    معاينة تظليل الآية والكلمة
+                                </div>
+                            </section>
+                            <section class="wn-card">
+                                <h2 class="wn-title mb-3">
+                                    الانتقال
+                                </h2>
+                                <label class="form-label" for="surah">
+                                    السورة
+                                </label>
+                                <select class="form-select mb-3" id="surah">
+                                    <option>
+                                        الفاتحة
+                                    </option>
+                                </select>
+                                <label class="form-label" for="page">
+                                    رقم الصفحة
+                                </label>
+                                <input class="form-control mb-3" id="page" max="604" min="1" type="number" value="1"/>
+                                <button class="btn wn-btn-outline w-100" data-action="go-page" type="button">
+                                    انتقال
+                                </button>
+                            </section>
+                        </aside>
+                        <div>
+                            <article class="wn-reader-paper">
+                                <div class="wn-reader-inner">
+                                    <h2 class="wn-surah-title">
+                                        ✧   سُورَةُ الْفَاتِحَةِ   ✧
+                                    </h2>
+         <div class="wn-quran-text" data-page="1">
+                    <span class="wn-ayah" data-ayah-id="1:1"><span class="wn-word" data-word-id="1:1:1" data-word-index="1">بِسْمِ</span> <span class="wn-word" data-word-id="1:1:2" data-word-index="2">ٱللَّهِ</span> <span class="wn-word" data-word-id="1:1:3" data-word-index="3">ٱلرَّحْمَٰنِ</span> <span class="wn-word" data-word-id="1:1:4" data-word-index="4">ٱلرَّحِيمِ</span> <span class="wn-ayah-number">﴿١﴾</span></span>
+                    <span class="wn-ayah is-current" data-ayah-id="1:2"><span class="wn-word" data-word-id="1:2:1" data-word-index="1">ٱلْحَمْدُ</span> <span class="wn-word is-active" data-word-id="1:2:2" data-word-index="2">لِلَّهِ</span> <span class="wn-word" data-word-id="1:2:3" data-word-index="3">رَبِّ</span> <span class="wn-word" data-word-id="1:2:4" data-word-index="4">ٱلْعَٰلَمِينَ</span> <span class="wn-ayah-number">﴿٢﴾</span></span>
+                    <span class="wn-ayah" data-ayah-id="1:3"><span class="wn-word" data-word-id="1:3:1" data-word-index="1">ٱلرَّحْمَٰنِ</span> <span class="wn-word" data-word-id="1:3:2" data-word-index="2">ٱلرَّحِيمِ</span> <span class="wn-ayah-number">﴿٣﴾</span></span>
+                    <span class="wn-ayah" data-ayah-id="1:4"><span class="wn-word" data-word-id="1:4:1" data-word-index="1">مَٰلِكِ</span> <span class="wn-word" data-word-id="1:4:2" data-word-index="2">يَوْمِ</span> <span class="wn-word" data-word-id="1:4:3" data-word-index="3">ٱلدِّينِ</span> <span class="wn-ayah-number">﴿٤﴾</span></span>
+                    <span class="wn-ayah" data-ayah-id="1:5"><span class="wn-word" data-word-id="1:5:1" data-word-index="1">إِيَّاكَ</span> <span class="wn-word" data-word-id="1:5:2" data-word-index="2">نَعْبُدُ</span> <span class="wn-word" data-word-id="1:5:3" data-word-index="3">وَإِيَّاكَ</span> <span class="wn-word" data-word-id="1:5:4" data-word-index="4">نَسْتَعِينُ</span> <span class="wn-ayah-number">﴿٥﴾</span></span>
+                    <span class="wn-ayah" data-ayah-id="1:6"><span class="wn-word" data-word-id="1:6:1" data-word-index="1">ٱهْدِنَا</span> <span class="wn-word" data-word-id="1:6:2" data-word-index="2">ٱلصِّرَٰطَ</span> <span class="wn-word" data-word-id="1:6:3" data-word-index="3">ٱلْمُسْتَقِيمَ</span> <span class="wn-ayah-number">﴿٦﴾</span></span>
+                    <span class="wn-ayah" data-ayah-id="1:7"><span class="wn-word" data-word-id="1:7:1" data-word-index="1">صِرَٰطَ</span> <span class="wn-word" data-word-id="1:7:2" data-word-index="2">ٱلَّذِينَ</span> <span class="wn-word" data-word-id="1:7:3" data-word-index="3">أَنْعَمْتَ</span> <span class="wn-word" data-word-id="1:7:4" data-word-index="4">عَلَيْهِمْ</span> <span class="wn-word" data-word-id="1:7:5" data-word-index="5">غَيْرِ</span> <span class="wn-word" data-word-id="1:7:6" data-word-index="6">ٱلْمَغْضُوبِ</span> <span class="wn-word" data-word-id="1:7:7" data-word-index="7">عَلَيْهِمْ</span> <span class="wn-word" data-word-id="1:7:8" data-word-index="8">وَلَا</span> <span class="wn-word" data-word-id="1:7:9" data-word-index="9">ٱلضَّآلِّينَ</span> <span class="wn-ayah-number">﴿٧﴾</span></span>
+                </div>
+                                    <div class="wn-reader-footer">
+                                        ١
+                                    </div>
+                                </div>
+                            </article>
+                            <div class="wn-reader-pagination">
+                                <button class="btn wn-btn-outline" data-action="previous-page" type="button">
+                                    <i aria-hidden="true" class="bi bi-chevron-right">
+                                    </i>
+                                    السابقة
+                                </button>
+                                <span class="wn-caption">
+                                    صفحة ١ من ٦٠٤
+                                </span>
+                                <button class="btn wn-btn-outline" data-action="next-page" type="button">
+                                    التالية
+                                    <i aria-hidden="true" class="bi bi-chevron-left">
+                                    </i>
+                                </button>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <button class="btn wn-btn" data-action="mark-read" type="button">
+                                    <i aria-hidden="true" class="bi bi-check2">
+                                    </i>
+                                    تم قراءة الصفحة
+                                </button>
+                                <button class="btn wn-btn-outline" data-action="bookmark" type="button">
+                                    <i aria-hidden="true" class="bi bi-bookmark">
+                                    </i>
+                                    حفظ الموضع
+                                </button>
+                            </div>
+                            <p class="wn-caption mt-3">
+                                الفاتحة فقط كنموذج للعرض؛ التظليل ثابت لتوضيح الشكل، وليس تلاوة متزامنة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer aria-label="معاينة مشغل الصوت" class="wn-player">
+                <div class="wn-player-info">
+                    <span class="wn-icon-tile">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                    </span>
+                    <div class="text-truncate">
+                        <div class="fw-bold text-truncate" data-bind="player-title">
+                            إذاعة القرآن الكريم من القاهرة
+                        </div>
+                        <div class="wn-caption">
+                            <span class="wn-live-dot">
+                            </span>
+                            معاينة المشغل · غير متصل
+                        </div>
+                    </div>
+                </div>
+                <div class="wn-player-controls">
+                    <button aria-label="المحطة السابقة" class="wn-icon-btn" data-action="previous-station" title="المحطة السابقة" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-end-fill">
+                        </i>
+                    </button>
+                    <button aria-label="تشغيل" class="wn-play" data-action="play-radio" type="button">
+                        <i aria-hidden="true" class="bi bi-play-fill">
+                        </i>
+                    </button>
+                    <button aria-label="المحطة التالية" class="wn-icon-btn" data-action="next-station" title="المحطة التالية" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-start-fill">
+                        </i>
+                    </button>
+                </div>
+                <div class="wn-player-volume">
+                    <i aria-hidden="true" class="bi bi-volume-up">
+                    </i>
+                    <input aria-label="مستوى الصوت" data-bind="volume" max="100" min="0" type="range" value="65"/>
+                </div>
+            </footer>
+        </div>
+        <script src="assets/plugins/jquery/jquery.js">
+        </script>
+        <script src="assets/js/ui.js">
+        </script>
+    </body>
+</html>

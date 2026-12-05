@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" dir="rtl" lang="ar">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            مواقيت الصلاة | وَنَس
+        </title>
+        <link href="assets/plugins/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+        <link href="assets/plugins/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet"/>
+        <link href="assets/css/app.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <div class="wn-app">
+            <aside class="wn-sidebar">
+                <a class="wn-brand" href="index.html">
+                    <span class="wn-logo">
+                        <i aria-hidden="true" class="bi bi-moon-stars">
+                        </i>
+                    </span>
+                    <span class="wn-brand-copy">
+                        <span class="wn-brand-name">
+                            وَنَس
+                        </span>
+                        <span class="wn-brand-caption d-block">
+                            رفيقك إلى الطمأنينة
+                        </span>
+                    </span>
+                </a>
+                <div class="wn-nav-heading">
+                    مساحتك اليومية
+                </div>
+                <nav aria-label="القائمة الرئيسية" class="wn-nav">
+                    <a aria-label="اليوم" class="wn-nav-link" href="index.html" title="اليوم">
+                        <i aria-hidden="true" class="bi bi-house-door">
+                        </i>
+                        <span>
+                            اليوم
+                        </span>
+                    </a>
+                    <a aria-current="page" aria-label="مواقيت الصلاة" class="wn-nav-link active" href="prayers.html" title="مواقيت الصلاة">
+                        <i aria-hidden="true" class="bi bi-clock">
+                        </i>
+                        <span>
+                            مواقيت الصلاة
+                        </span>
+                    </a>
+                    <a aria-label="إذاعات القرآن" class="wn-nav-link" href="radio.html" title="إذاعات القرآن">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                        <span>
+                            إذاعات القرآن
+                        </span>
+                    </a>
+                    <a aria-label="المصحف الكريم" class="wn-nav-link" href="quran.html" title="المصحف الكريم">
+                        <i aria-hidden="true" class="bi bi-book">
+                        </i>
+                        <span>
+                            المصحف الكريم
+                        </span>
+                    </a>
+                    <a aria-label="الورد اليومي" class="wn-nav-link" href="wird.html" title="الورد اليومي">
+                        <i aria-hidden="true" class="bi bi-bookmark-heart">
+                        </i>
+                        <span>
+                            الورد اليومي
+                        </span>
+                    </a>
+                    <a aria-label="الإعدادات" class="wn-nav-link" href="settings.html" title="الإعدادات">
+                        <i aria-hidden="true" class="bi bi-gear">
+                        </i>
+                        <span>
+                            الإعدادات
+                        </span>
+                    </a>
+                </nav>
+                <div class="wn-sidebar-bottom">
+                    <div class="wn-sidebar-note">
+                        <i aria-hidden="true" class="bi bi-heart">
+                        </i>
+                        لحظة سكينة
+                        <small>
+                            اجعل للقرآن نصيبًا من يومك.
+                        </small>
+                    </div>
+                    <div class="wn-nav-heading mb-0">
+                        Wanas · UI 1.0
+                    </div>
+                </div>
+            </aside>
+            <main class="wn-workspace">
+                <header class="wn-topbar">
+                    <div class="fw-bold">
+                        مواقيت الصلاة
+                    </div>
+                    <div class="wn-topbar-actions">
+                        <span class="wn-caption wn-topbar-city">
+                            <i aria-hidden="true" class="bi bi-geo-alt">
+                            </i>
+                            القاهرة، مصر
+                        </span>
+                        <button aria-label="تبديل المظهر" aria-pressed="false" class="wn-icon-btn" data-ui-theme-toggle="" title="تبديل المظهر" type="button">
+                            <i aria-hidden="true" class="bi bi-moon-stars">
+                            </i>
+                        </button>
+                        <a aria-label="الإعدادات" class="wn-icon-btn" href="settings.html">
+                            <i aria-hidden="true" class="bi bi-gear">
+                            </i>
+                        </a>
+                    </div>
+                </header>
+                <div class="wn-content">
+                    <header class="wn-page-heading">
+                        <div>
+                            <h1>
+                                مواقيت الصلاة
+                            </h1>
+                            <div class="wn-muted">
+                                مواعيد الأذان والإقامة حسب موقعك.
+                            </div>
+                        </div>
+                        <a class="btn wn-btn-outline" href="settings.html">
+                            <i aria-hidden="true" class="bi bi-geo-alt">
+                            </i>
+                            تغيير المدينة
+                        </a>
+                    </header>
+                    <section class="wn-hero">
+                        <div>
+                            <div class="wn-hero-label">
+                                <i aria-hidden="true" class="bi bi-clock">
+                                </i>
+                                الصلاة القادمة
+                            </div>
+                            <h2 data-bind="next-prayer">
+                                صلاة العصر
+                            </h2>
+                            <div class="wn-countdown" data-bind="countdown">
+                                01:24:36
+                            </div>
+                            <div class="wn-hero-times">
+                                الأذان
+                                <span data-bind="next-adhan">
+                                    2:38 م
+                                </span>
+                                ·  الإقامة
+                                <span data-bind="next-iqama">
+                                    2:53 م
+                                </span>
+                            </div>
+                            <div class="wn-hero-rule">
+                                <span>
+                                </span>
+                            </div>
+                        </div>
+                        <svg aria-hidden="true" class="wn-hero-art" fill="none" viewbox="0 0 250 160" xmlns="http://www.w3.org/2000/svg">
+                            <g opacity=".65" stroke="#d8bd83" stroke-width="1.2">
+                                <path d="M20 154V63Q20 34 51 14Q82 34 82 63V154 M168 154V63Q168 34 199 14Q230 34 230 63V154">
+                                </path>
+                                <path d="M63 154V76Q63 36 125 4Q187 36 187 76V154 M75 154V78Q75 43 125 15Q175 43 175 78V154">
+                                </path>
+                                <path d="M12 154H238M34 154V72M216 154V72">
+                                </path>
+                                <circle cx="125" cy="75" r="31" stroke-dasharray="2 5">
+                                </circle>
+                                <path d="M134 53A23 23 0 1 0 149 83A22 22 0 0 1 134 53Z" fill="#d8bd83" opacity=".8">
+                                </path>
+                                <path d="M150 48l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#d8bd83">
+                                </path>
+                            </g>
+                        </svg>
+                    </section>
+                    <div class="wn-section-heading">
+                        <h2 class="wn-title">
+                            جدول اليوم
+                        </h2>
+                        <span class="wn-caption">
+                            الشروق 06:42 ص · مثال فقط
+                        </span>
+                    </div>
+                    <section class="wn-card">
+                        <div class="table-responsive">
+                            <table class="table wn-table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            الصلاة
+                                        </th>
+                                        <th>
+                                            الأذان
+                                        </th>
+                                        <th>
+                                            الإقامة
+                                        </th>
+                                        <th>
+                                            المدة بعد الأذان
+                                        </th>
+                                        <th>
+                                            تنبيه
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="" data-prayer="fajr">
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-moon-stars">
+                                            </i>
+                                            <strong>
+                                                الفجر
+                                            </strong>
+                                        </td>
+                                        <td data-bind="adhan">
+                                            05:10 ص
+                                        </td>
+                                        <td data-bind="iqama">
+                                            05:30 ص
+                                        </td>
+                                        <td>
+                                            20 دقيقة
+                                        </td>
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-bell">
+                                            </i>
+                                        </td>
+                                    </tr>
+                                    <tr class="" data-prayer="dhuhr">
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-sun">
+                                            </i>
+                                            <strong>
+                                                الظهر
+                                            </strong>
+                                        </td>
+                                        <td data-bind="adhan">
+                                            11:48 ص
+                                        </td>
+                                        <td data-bind="iqama">
+                                            12:03 ص
+                                        </td>
+                                        <td>
+                                            15 دقيقة
+                                        </td>
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-bell">
+                                            </i>
+                                        </td>
+                                    </tr>
+                                    <tr class="wn-highlight" data-prayer="asr">
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-cloud-sun">
+                                            </i>
+                                            <strong>
+                                                العصر
+                                            </strong>
+                                        </td>
+                                        <td data-bind="adhan">
+                                            02:38 م
+                                        </td>
+                                        <td data-bind="iqama">
+                                            02:53 م
+                                        </td>
+                                        <td>
+                                            15 دقيقة
+                                        </td>
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-bell">
+                                            </i>
+                                        </td>
+                                    </tr>
+                                    <tr class="" data-prayer="maghrib">
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-sunset">
+                                            </i>
+                                            <strong>
+                                                المغرب
+                                            </strong>
+                                        </td>
+                                        <td data-bind="adhan">
+                                            04:55 م
+                                        </td>
+                                        <td data-bind="iqama">
+                                            05:05 م
+                                        </td>
+                                        <td>
+                                            10 دقيقة
+                                        </td>
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-bell">
+                                            </i>
+                                        </td>
+                                    </tr>
+                                    <tr class="" data-prayer="isha">
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-moon">
+                                            </i>
+                                            <strong>
+                                                العشاء
+                                            </strong>
+                                        </td>
+                                        <td data-bind="adhan">
+                                            06:18 م
+                                        </td>
+                                        <td data-bind="iqama">
+                                            06:33 م
+                                        </td>
+                                        <td>
+                                            15 دقيقة
+                                        </td>
+                                        <td>
+                                            <i aria-hidden="true" class="bi bi-bell">
+                                            </i>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <p class="wn-caption mt-3">
+                        المواعيد ثابتة للمعاينة؛ الإقامة تُضبط من الإعدادات عند ربط التطبيق.
+                    </p>
+                </div>
+            </main>
+            <footer aria-label="معاينة مشغل الصوت" class="wn-player">
+                <div class="wn-player-info">
+                    <span class="wn-icon-tile">
+                        <i aria-hidden="true" class="bi bi-broadcast">
+                        </i>
+                    </span>
+                    <div class="text-truncate">
+                        <div class="fw-bold text-truncate" data-bind="player-title">
+                            إذاعة القرآن الكريم من القاهرة
+                        </div>
+                        <div class="wn-caption">
+                            <span class="wn-live-dot">
+                            </span>
+                            معاينة المشغل · غير متصل
+                        </div>
+                    </div>
+                </div>
+                <div class="wn-player-controls">
+                    <button aria-label="المحطة السابقة" class="wn-icon-btn" data-action="previous-station" title="المحطة السابقة" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-end-fill">
+                        </i>
+                    </button>
+                    <button aria-label="تشغيل" class="wn-play" data-action="play-radio" type="button">
+                        <i aria-hidden="true" class="bi bi-play-fill">
+                        </i>
+                    </button>
+                    <button aria-label="المحطة التالية" class="wn-icon-btn" data-action="next-station" title="المحطة التالية" type="button">
+                        <i aria-hidden="true" class="bi bi-skip-start-fill">
+                        </i>
+                    </button>
+                </div>
+                <div class="wn-player-volume">
+                    <i aria-hidden="true" class="bi bi-volume-up">
+                    </i>
+                    <input aria-label="مستوى الصوت" data-bind="volume" max="100" min="0" type="range" value="65"/>
+                </div>
+            </footer>
+        </div>
+        <script src="assets/plugins/jquery/jquery.js">
+        </script>
+        <script src="assets/js/ui.js">
+        </script>
+    </body>
+</html>
