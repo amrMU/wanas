@@ -31,6 +31,9 @@
     .wn-reader-grid {
         grid-template-columns: 155px minmax(0, 1fr);
     }
+    .wn-solar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 @media (max-width: 800px) {
     .wn-app {
@@ -68,6 +71,13 @@
     }
     .wn-player-volume {
         flex: none;
+    }
+    .wn-manual-coordinates {
+        grid-template-columns: 1fr 1fr;
+    }
+    .wn-manual-coordinates > div:first-child,
+    .wn-manual-coordinates .btn {
+        grid-column: 1 / -1;
     }
 }
 @media (max-width: 590px) {
@@ -130,6 +140,49 @@
     }
     .wn-week {
         grid-template-columns: repeat(4, 1fr);
+    }
+    .wn-hero-moon {
+        display: none;
+    }
+    .wn-home-link-card {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+    .wn-home-link-card .btn {
+        grid-column: 1 / -1;
+    }
+    .wn-calendar-card {
+        overflow-x: auto;
+    }
+    .wn-calendar-header,
+    .wn-calendar-weekdays,
+    .wn-calendar-grid {
+        min-width: 650px;
+    }
+    .wn-solar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wn-manual-coordinates {
+        grid-template-columns: 1fr;
+    }
+    .wn-manual-coordinates > div:first-child,
+    .wn-manual-coordinates .btn {
+        grid-column: auto;
+    }
+    .wn-location-map {
+        min-height: 300px;
+    }
+    .wn-map-hint {
+        border-radius: 12px;
+    }
+    .wn-prayer-event-notice {
+        inset-inline: 12px;
+        bottom: 12px;
+        width: auto;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+    .wn-prayer-event-notice .btn {
+        grid-column: 1 / -1;
+        width: 100%;
     }
 }
 

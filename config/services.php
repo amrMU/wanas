@@ -2,6 +2,20 @@
 
 return [
 
+    'quran' => [
+        'url' => env('QURAN_API_URL', 'https://api.alquran.cloud'),
+        'audio_url' => env('QURAN_AUDIO_URL', 'https://cdn.islamic.network/quran/audio/128/ar.alafasy'),
+    ],
+
+    'aladhan' => [
+        'url' => env('ALADHAN_URL', 'https://api.aladhan.com'),
+    ],
+
+    'nominatim' => [
+        'url' => env('NOMINATIM_URL', 'https://nominatim.openstreetmap.org'),
+        'user_agent' => env('NOMINATIM_USER_AGENT', 'Wanas/1.0 (open-source desktop prayer app)'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -35,4 +49,15 @@ return [
         ],
     ],
 
+    'radio_schedule' => [
+        'cache_store' => env('RADIO_SCHEDULE_CACHE_STORE', 'file'),
+        // A feed must supply a dated schedule with explicit UTC offsets and stable programme/airing IDs.
+        // Missing feeds stay unavailable; never infer an on-air programme from undated weekly times.
+        'stations' => [
+            'cairo' => ['timezone' => 'Africa/Cairo', 'source_name' => 'ماسبيرو', 'source_url' => 'https://www.maspero.eg/stream/7', 'feed_url' => env('RADIO_CAIRO_SCHEDULE_URL')],
+            'saudi' => ['timezone' => 'Asia/Riyadh', 'source_name' => 'سعودي راديو+', 'source_url' => 'https://radioplus.sba.sa/program-grid/4', 'feed_url' => env('RADIO_SAUDI_SCHEDULE_URL')],
+            'sharjah' => ['timezone' => 'Asia/Dubai', 'source_name' => 'إذاعة الشارقة للقرآن الكريم', 'source_url' => 'https://quranradiosharjah.ae/', 'feed_url' => env('RADIO_SHARJAH_SCHEDULE_URL')],
+            'oman' => ['timezone' => 'Asia/Muscat', 'source_name' => 'عين', 'source_url' => 'https://ayn.om/', 'feed_url' => env('RADIO_OMAN_SCHEDULE_URL')],
+        ],
+    ],
 ];
