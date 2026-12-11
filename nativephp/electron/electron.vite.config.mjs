@@ -17,6 +17,17 @@ export default defineConfig({
                 ],
             },
         },
-        plugins: [externalizeDepsPlugin()],
+        plugins: [
+            {
+                name: 'wanas-notification-delivery',
+                enforce: 'pre',
+                resolveId(source, importer) {
+                    if (source === './api/notification.js' && importer?.replaceAll('\\', '/').endsWith('/electron-plugin/dist/server/api.js')) {
+                        return join(process.cwd(), 'src/main/notificationRoutes.js');
+                    }
+                },
+            },
+            externalizeDepsPlugin(),
+        ],
     },
 });
