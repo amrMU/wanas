@@ -1,289 +1,279 @@
+import { useState } from 'react';
+import { useRadio } from '@/contexts/RadioContext';
+import { isRadioActive, radioStations, radioStatusLabels } from '@/lib/radio';
 import PageTopbar from './components/PageTopbar';
+import RadioProgrammeGuide from './components/RadioProgrammeGuide';
+
+const countries = [
+    'الكل',
+    ...new Set(radioStations.map((item) => item.country)),
+];
+const normalize = (value: string) =>
+    value
+        .normalize('NFD')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي');
 
 export default function Radio() {
+    const {
+        station,
+        status,
+        toggle,
+        volume,
+        setVolume,
+        selectStation,
+        favorites,
+        toggleFavorite,
+    } = useRadio();
+    const [country, setCountry] = useState('الكل');
+    const [query, setQuery] = useState('');
+    const [favoritesOnly, setFavoritesOnly] = useState(false);
+    const active = isRadioActive(status);
+    const stations = radioStations.filter(
+        (item) =>
+            (country === 'الكل' || item.country === country) &&
+            (!favoritesOnly || favorites.includes(item.id)) &&
+            normalize(`${item.name} ${item.country} ${item.city}`).includes(
+                normalize(query.trim()),
+            ),
+    );
+
     return (
         <>
             <PageTopbar title="إذاعات القرآن" />
-            <div className="wn-content">
-                <header className="wn-page-heading">
+            <div className="wn-content wn-radio-page">
+                <header className="wn-radio-heading">
                     <div>
+                        <span className="wn-radio-eyebrow">بث إذاعي مباشر</span>
                         <h1>إذاعات القرآن الكريم</h1>
-                        <div className="wn-muted">
-                            استمع إلى إذاعات القرآن من مختلف أنحاء العالم.
-                        </div>
+                        <p className="wn-muted">
+                            تلاوات وبرامج دينية وحفلات قرآنية وأمسيات دينية، بحسب
+                            جدول كل إذاعة.
+                        </p>
                     </div>
-                </header>
-                <div className="wn-radio-feature">
-                    <span className="wn-icon-tile">
-                        <i
-                            aria-hidden="true"
-                            className="bi bi-broadcast-pin"
-                        ></i>
+                    <span className="wn-radio-count">
+                        <i className="bi bi-broadcast-pin" aria-hidden="true" />{' '}
+                        {radioStations.length.toLocaleString('ar-EG')} إذاعات
                     </span>
-                    <div className="flex-grow-1">
-                        <span className="wn-chip">مصر · محطة مميزة</span>
-                        <h2 className="wn-title mt-2">
-                            إذاعة القرآن الكريم من القاهرة
-                        </h2>
-                        <div className="wn-caption mt-1">
-                            تلاوات وبرامج قرآنية على مدار اليوم
+                </header>
+
+                <section
+                    className={`wn-radio-stage ${status === 'playing' ? 'is-playing' : ''}`}
+                    aria-label="المحطة المختارة"
+                >
+                    <div className="wn-radio-stage-art" aria-hidden="true">
+                        <div className="wn-radio-orbit">
+                            <i className="bi bi-broadcast-pin" />
                         </div>
+                        <span>على أثير الإذاعة</span>
                     </div>
-                    <button
-                        aria-label="تشغيل إذاعة القاهرة"
-                        className="wn-play"
-                        data-action="play-cairo"
-                        type="button"
-                    >
-                        <i aria-hidden="true" className="bi bi-play-fill"></i>
-                    </button>
-                </div>
-                <div className="wn-form mb-3">
-                    <label className="visually-hidden" htmlFor="station-search">
-                        البحث
-                    </label>
-                    <input
-                        className="form-control"
-                        data-bind="station-search"
-                        id="station-search"
-                        placeholder="ابحث عن إذاعة أو دولة..."
-                        type="search"
-                    />
-                </div>
-                <div className="wn-filter-bar" data-ui-choice-group="">
-                    <button
-                        aria-pressed="true"
-                        className="wn-filter active"
-                        data-country="all"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        الكل
-                    </button>
-                    <button
-                        aria-pressed="false"
-                        className="wn-filter"
-                        data-country="eg"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        مصر
-                    </button>
-                    <button
-                        aria-pressed="false"
-                        className="wn-filter"
-                        data-country="sa"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        السعودية
-                    </button>
-                    <button
-                        aria-pressed="false"
-                        className="wn-filter"
-                        data-country="kw"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        الكويت
-                    </button>
-                    <button
-                        aria-pressed="false"
-                        className="wn-filter"
-                        data-country="ae"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        الإمارات
-                    </button>
-                    <button
-                        aria-pressed="false"
-                        className="wn-filter"
-                        data-country="other"
-                        data-ui-choice=""
-                        type="button"
-                    >
-                        دول أخرى
-                    </button>
-                </div>
-                <div className="wn-radio-grid">
-                    <article className="wn-station-row" data-station-id="cairo">
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
+                    <div className="wn-radio-stage-info">
+                        <span className="wn-radio-eyebrow">
+                            {station.flag} {station.country} · {station.city}
+                        </span>
+                        <h2>{station.name}</h2>
+                        <p>{station.description}</p>
+                        <div className="wn-radio-state" role="status">
+                            <span
+                                className={
+                                    status === 'playing' ? 'wn-live-dot' : ''
+                                }
+                            />
+                            {radioStatusLabels[status]}
                         </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة القرآن الكريم من القاهرة
-                            </div>
-                            <div className="wn-caption">مصر · بث إذاعي</div>
+                        <div className="wn-radio-stage-controls">
+                            <button
+                                className="wn-radio-main-play"
+                                type="button"
+                                onClick={toggle}
+                            >
+                                <i
+                                    aria-hidden="true"
+                                    className={`bi ${active ? 'bi-stop-fill' : 'bi-play-fill'}`}
+                                />
+                                {active
+                                    ? 'إيقاف البث'
+                                    : status === 'error'
+                                      ? 'إعادة المحاولة'
+                                      : 'استمع الآن'}
+                            </button>
+                            <label className="wn-radio-volume">
+                                <i
+                                    aria-hidden="true"
+                                    className={`bi ${volume === 0 ? 'bi-volume-mute' : 'bi-volume-up'}`}
+                                />
+                                <span className="visually-hidden">
+                                    مستوى صوت الإذاعة
+                                </span>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value={Math.round(volume * 100)}
+                                    onChange={(event) =>
+                                        setVolume(
+                                            Number(event.target.value) / 100,
+                                        )
+                                    }
+                                />
+                            </label>
                         </div>
-                        <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
-                            type="button"
+                        <a
+                            className="wn-radio-source"
+                            href={station.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
                         >
+                            موقع الإذاعة{' '}
                             <i
                                 aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
-                        </button>
-                    </article>
-                    <article
-                        className="wn-station-row"
-                        data-station-id="makkah"
+                                className="bi bi-arrow-up-left"
+                            />
+                        </a>
+                    </div>
+                </section>
+
+                <section aria-labelledby="radio-explore-title">
+                    <div className="wn-radio-toolbar">
+                        <div>
+                            <h2 id="radio-explore-title">اختر الإذاعة</h2>
+                            <p className="wn-caption">
+                                استمع إلى البث الحالي كما تقدّمه الإذاعة.
+                            </p>
+                        </div>
+                        <label className="wn-radio-search">
+                            <i aria-hidden="true" className="bi bi-search" />
+                            <span className="visually-hidden">
+                                ابحث عن إذاعة أو دولة
+                            </span>
+                            <input
+                                type="search"
+                                placeholder="ابحث عن إذاعة أو دولة…"
+                                value={query}
+                                onChange={(event) =>
+                                    setQuery(event.target.value)
+                                }
+                            />
+                        </label>
+                    </div>
+                    <div
+                        className="wn-radio-filters"
+                        aria-label="تصفية الإذاعات"
                     >
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
-                        </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة القرآن الكريم من مكة
-                            </div>
-                            <div className="wn-caption">
-                                السعودية · بث إذاعي
-                            </div>
-                        </div>
+                        {countries.map((item) => (
+                            <button
+                                key={item}
+                                className={`wn-filter ${country === item ? 'active' : ''}`}
+                                type="button"
+                                aria-pressed={country === item}
+                                onClick={() => setCountry(item)}
+                            >
+                                {item}
+                            </button>
+                        ))}
                         <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
+                            className={`wn-filter ${favoritesOnly ? 'active' : ''}`}
                             type="button"
+                            aria-pressed={favoritesOnly}
+                            onClick={() => setFavoritesOnly(!favoritesOnly)}
                         >
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
+                            <i aria-hidden="true" className="bi bi-heart" />{' '}
+                            المفضلة
                         </button>
-                    </article>
-                    <article
-                        className="wn-station-row"
-                        data-station-id="kuwait"
-                    >
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
+                    </div>
+                    <div className="wn-radio-cards">
+                        {stations.map((item) => {
+                            const selected = station.id === item.id;
+                            const listening = selected && active;
+                            const favorite = favorites.includes(item.id);
+                            return (
+                                <article
+                                    key={item.id}
+                                    className={`wn-radio-card ${selected ? 'is-selected' : ''}`}
+                                >
+                                    <div className="wn-radio-card-top">
+                                        <span
+                                            className="wn-radio-flag"
+                                            aria-hidden="true"
+                                        >
+                                            {item.flag}
+                                        </span>
+                                        <button
+                                            className="wn-icon-btn"
+                                            type="button"
+                                            aria-label={`${favorite ? 'إزالة' : 'إضافة'} ${item.name} ${favorite ? 'من' : 'إلى'} المفضلة`}
+                                            aria-pressed={favorite}
+                                            onClick={() =>
+                                                toggleFavorite(item.id)
+                                            }
+                                        >
+                                            <i
+                                                aria-hidden="true"
+                                                className={`bi ${favorite ? 'bi-heart-fill' : 'bi-heart'}`}
+                                            />
+                                        </button>
+                                    </div>
+                                    <span className="wn-caption">
+                                        {item.country} · {item.city}
+                                    </span>
+                                    <h3>{item.name}</h3>
+                                    <p className="wn-caption">
+                                        {item.description}
+                                    </p>
+                                    <div className="wn-radio-card-bottom">
+                                        <span className="wn-radio-card-status">
+                                            {selected
+                                                ? radioStatusLabels[status]
+                                                : 'جاهزة للاستماع'}
+                                        </span>
+                                        <button
+                                            className="wn-play"
+                                            type="button"
+                                            aria-label={`${listening ? 'إيقاف' : 'تشغيل'} ${item.name}`}
+                                            onClick={() =>
+                                                selected
+                                                    ? toggle()
+                                                    : selectStation(item.id)
+                                            }
+                                        >
+                                            <i
+                                                aria-hidden="true"
+                                                className={`bi ${listening ? 'bi-stop-fill' : 'bi-play-fill'}`}
+                                            />
+                                        </button>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                    {stations.length === 0 && (
+                        <div className="wn-radio-empty">
+                            <i aria-hidden="true" className="bi bi-search" />
+                            <h3>
+                                {favoritesOnly
+                                    ? 'لم نجد إذاعات في مفضلتك بهذه الخيارات'
+                                    : 'لم نجد إذاعة بهذا الاسم'}
+                            </h3>
+                            <p>جرّب دولة أخرى أو غيّر كلمات البحث.</p>
+                            <button
+                                className="btn wn-btn-outline"
+                                type="button"
+                                onClick={() => {
+                                    setQuery('');
+                                    setCountry('الكل');
+                                    setFavoritesOnly(false);
+                                }}
+                            >
+                                عرض كل الإذاعات
+                            </button>
                         </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة القرآن الكريم الكويت
-                            </div>
-                            <div className="wn-caption">الكويت · بث إذاعي</div>
-                        </div>
-                        <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
-                            type="button"
-                        >
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
-                        </button>
-                    </article>
-                    <article
-                        className="wn-station-row"
-                        data-station-id="abu-dhabi"
-                    >
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
-                        </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة القرآن الكريم أبوظبي
-                            </div>
-                            <div className="wn-caption">الإمارات · بث إذاعي</div>
-                        </div>
-                        <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
-                            type="button"
-                        >
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
-                        </button>
-                    </article>
-                    <article
-                        className="wn-station-row"
-                        data-station-id="algeria"
-                    >
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
-                        </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة القرآن الكريم الجزائر
-                            </div>
-                            <div className="wn-caption">الجزائر · بث إذاعي</div>
-                        </div>
-                        <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
-                            type="button"
-                        >
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
-                        </button>
-                    </article>
-                    <article
-                        className="wn-station-row"
-                        data-station-id="morocco"
-                    >
-                        <div className="wn-icon-tile">
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-broadcast"
-                            ></i>
-                        </div>
-                        <div className="wn-station-info">
-                            <div className="fw-bold">
-                                إذاعة محمد السادس للقرآن الكريم
-                            </div>
-                            <div className="wn-caption">المغرب · بث إذاعي</div>
-                        </div>
-                        <button
-                            aria-label="تشغيل المحطة"
-                            className="wn-icon-btn"
-                            data-action="play-station"
-                            title="تشغيل المحطة"
-                            type="button"
-                        >
-                            <i
-                                aria-hidden="true"
-                                className="bi bi-play-fill"
-                            ></i>
-                        </button>
-                    </article>
-                </div>
-                <p className="wn-caption mt-3">
-                    أسماء محطات للعرض؛ لا توجد روابط بث أو تصفية فعلية في هذه
-                    النسخة.
+                    )}
+                </section>
+                <RadioProgrammeGuide />
+                <p className="wn-radio-note">
+                    <i aria-hidden="true" className="bi bi-headphones" /> يستمر
+                    الاستماع أثناء التنقل داخل وَنَس. يتطلب البث اتصالًا بالإنترنت.
                 </p>
             </div>
         </>
