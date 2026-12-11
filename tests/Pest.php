@@ -44,7 +44,25 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** @return array<string, mixed> */
+function prayerApiDay(): array
 {
-    // ..
+    return [
+        'code' => 200,
+        'data' => [
+            'timings' => [
+                'Fajr' => '05:05', 'Sunrise' => '06:38', 'Dhuhr' => '11:45',
+                'Asr' => '14:33', 'Sunset' => '16:52', 'Maghrib' => '16:52',
+                'Isha' => '18:15', 'Imsak' => '04:55', 'Midnight' => '23:45',
+                'Firstthird' => '21:27', 'Lastthird' => '02:02', 'Forbidden' => '00:00',
+            ],
+            'date' => [
+                'readable' => '05 Dec 2026',
+                'timestamp' => '1796446800',
+                'hijri' => ['date' => '25-06-1448', 'day' => '25', 'weekday' => ['ar' => 'السبت'], 'month' => ['number' => 6, 'ar' => 'جُمادى الآخرة'], 'year' => '1448', 'holidays' => []],
+                'gregorian' => ['date' => '05-12-2026', 'day' => '05', 'weekday' => ['en' => 'Saturday'], 'month' => ['number' => 12, 'en' => 'December'], 'year' => '2026'],
+            ],
+            'meta' => ['latitude' => 31.0187, 'longitude' => 31.4411, 'timezone' => 'Africa/Cairo', 'method' => ['id' => 5, 'name' => 'Egyptian General Authority of Survey']],
+        ],
+    ];
 }
