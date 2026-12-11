@@ -6,6 +6,7 @@
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
         "dev": "vp dev",
+        "test": "vp test resources/js",
         "check": "vp check",
         "check:fix": "vp check --fix",
         "types:check": "tsc --noEmit"
@@ -23,6 +24,7 @@
         "concurrently": "^10.0.3",
         "jquery": "^4.1.0",
         "laravel-vite-plugin": "^3.1",
+        "maplibre-gl": "^5.24.1",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "tailwind-merge": "^3.0.1",

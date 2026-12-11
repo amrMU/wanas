@@ -27,7 +27,9 @@ yarn-error.log
 /.vscode
 /.zed
 .DS_Store
-/.agents
+/.agents/*
+!/.agents/prayer-times/
+!/.agents/prayer-times/**
 /.amp
 /.claude
 /.codex
@@ -38,7 +40,7 @@ yarn-error.log
 /.kiro
 /.pi
 /.mcp.json
-/AGENTS.md
+!/AGENTS.md
 /CLAUDE.md
 /boost.json
 /opencode.json
