@@ -2,11 +2,14 @@
 
 namespace App\Http\Middleware;
 
+use App\DesktopPrayerSettings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
+    public function __construct(private readonly DesktopPrayerSettings $desktopSettings) {}
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -38,6 +41,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'desktopPrayerSettings' => fn (): ?array => config('nativephp-internal.running') ? $this->desktopSettings->read() : null,
             'auth' => [
                 'user' => $request->user(),
             ],

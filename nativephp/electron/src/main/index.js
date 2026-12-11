@@ -1,7 +1,9 @@
 import NativePHP from '#plugin';
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, Tray, Menu, nativeImage, session } from 'electron';
 import path from 'path';
 import { createSplash } from './splash.js';
+import { installBackgroundLifecycle } from './background.js';
+import { installApplicationPermissions } from './permissions.js';
 // Inherit User's PATH in Process & ChildProcess
 import fixPath from 'fix-path';
 fixPath();
@@ -16,7 +18,10 @@ const appPath = path.join(buildPath, 'app');
 
 let splashWindow;
 
+installBackgroundLifecycle({ app, Tray, Menu, nativeImage, session, icon: defaultIcon, isSplash: (window) => window === splashWindow });
+
 app.whenReady().then(() => {
+    installApplicationPermissions(session.defaultSession);
     try {
         splashWindow = createSplash(appPath, import.meta.dirname);
     } catch (error) {

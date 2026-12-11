@@ -141,6 +141,8 @@ export default {
         artifactName: appName + '-${version}-${arch}.${ext}',
         extendInfo: {
             ...(macBundleName ? { CFBundleName: macBundleName, CFBundleDisplayName: macBundleName } : {}),
+            NSLocationUsageDescription: 'يستخدم وَنَس موقعك لحساب مواقيت الصلاة بدقة على جهازك.',
+            NSLocationWhenInUseUsageDescription: 'اسمح لوَنَس بتحديد موقع الصلاة. يمكنك اختيار الموقع يدويًا بدلًا من ذلك.',
             NSCameraUsageDescription: "Application requests access to the device's camera.",
             NSMicrophoneUsageDescription: "Application requests access to the device's microphone.",
             NSDocumentsFolderUsageDescription: "Application requests access to the user's Documents folder.",
