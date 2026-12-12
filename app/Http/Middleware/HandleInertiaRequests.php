@@ -41,6 +41,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'readingApiOrigin' => config('nativephp-internal.running') ? (config('services.reading.url') ?: null) : '',
             'desktopPrayerSettings' => fn (): ?array => config('nativephp-internal.running') ? $this->desktopSettings->read() : null,
             'auth' => [
                 'user' => $request->user(),

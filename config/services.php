@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'reading' => ['url' => env('WANAS_SYNC_URL'), 'verification_required' => env('WANAS_EMAIL_VERIFICATION_REQUIRED', true)],
 
     'quran' => [
         'url' => env('QURAN_API_URL', 'https://api.alquran.cloud'),

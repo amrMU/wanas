@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { usePrayerSettings } from '@/contexts/PrayerSettingsContext';
-import { settings } from '@/routes';
+import { settings, wird } from '@/routes';
 
 interface Props {
     title: string;
@@ -22,6 +22,14 @@ export default function PageTopbar({ title }: Props) {
                               .join('، ') || 'موقع محفوظ'
                         : 'لم يتم تحديد الموقع'}
                 </span>
+                <Link
+                    className="wn-icon-btn"
+                    href={wird.url()}
+                    aria-label="حسابي والورد اليومي"
+                    title="حسابي والورد اليومي"
+                >
+                    <i className="bi bi-person-circle" aria-hidden="true" />
+                </Link>
                 <button
                     aria-label="تبديل المظهر"
                     aria-pressed="false"

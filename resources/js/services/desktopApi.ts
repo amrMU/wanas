@@ -4,7 +4,7 @@ import type { PrayerEvent } from '@/lib/prayerEvents';
 export async function sendDesktopNotification(
     event:
         | Pick<PrayerEvent, 'prayer' | 'kind' | 'id'>
-        | { kind: 'test'; id: string },
+        | { kind: 'test' | 'wird'; id: string },
 ): Promise<boolean> {
     await desktopRequest(
         DesktopNotificationController.store.url(),

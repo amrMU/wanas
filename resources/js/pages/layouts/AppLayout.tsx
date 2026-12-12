@@ -3,6 +3,7 @@ import { PrayerSettingsProvider } from '@/contexts/PrayerSettingsContext';
 import { AdhanProvider } from '@/contexts/AdhanContext';
 import { RadioProvider } from '@/contexts/RadioContext';
 import { RadioGuideProvider } from '@/contexts/RadioGuideContext';
+import { ReadingProvider } from '@/contexts/ReadingContext';
 import { QuranProvider } from '@/contexts/QuranContext';
 import Sidebar from '../components/Sidebar';
 import Footer from '../components/Footer';
@@ -23,17 +24,21 @@ export default function AppLayout({ children }: Props) {
             <AdhanProvider>
                 <RadioProvider>
                     <RadioGuideProvider>
-                        <QuranProvider>
-                            <div className="wn-app">
-                                <Sidebar />
+                        <ReadingProvider>
+                            <QuranProvider>
+                                <div className="wn-app">
+                                    <Sidebar />
 
-                                <main className="wn-workspace">{children}</main>
+                                    <main className="wn-workspace">
+                                        {children}
+                                    </main>
 
-                                <Footer />
-                                <PrayerEventNotice />
-                            </div>
-                            <FirstRunSetup />
-                        </QuranProvider>
+                                    <Footer />
+                                    <PrayerEventNotice />
+                                </div>
+                                <FirstRunSetup />
+                            </QuranProvider>
+                        </ReadingProvider>
                     </RadioGuideProvider>
                 </RadioProvider>
             </AdhanProvider>

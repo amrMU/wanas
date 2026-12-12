@@ -31,8 +31,8 @@ class DesktopNotificationRequest extends FormRequest
 
         return [
             'id' => ['required', 'string', 'max:160', 'regex:/^[a-zA-Z0-9.:-]+$/'],
-            'kind' => ['required', Rule::in(['test', 'adhan', 'iqama'])],
-            'prayer' => ['required_unless:kind,test', Rule::in(['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])],
+            'kind' => ['required', Rule::in(['test', 'wird', 'adhan', 'iqama'])],
+            'prayer' => ['required_if:kind,adhan,iqama', Rule::in(['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])],
         ];
     }
 
@@ -40,7 +40,7 @@ class DesktopNotificationRequest extends FormRequest
     public function event(): array
     {
         $event = ['id' => $this->string('id')->toString(), 'kind' => $this->string('kind')->toString()];
-        if ($event['kind'] !== 'test') {
+        if (in_array($event['kind'], ['adhan', 'iqama'], true)) {
             $event['prayer'] = $this->string('prayer')->toString();
         }
 

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\PrayerTimesController;
 use App\Http\Controllers\Api\QuranController;
 use App\Http\Controllers\Api\RadioReminderController;
 use App\Http\Controllers\Api\RadioScheduleController;
+use App\Http\Controllers\Api\ReadingVerificationController;
 use App\Http\Controllers\Api\ReverseGeocodeController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,3 +36,6 @@ Route::inertia('/quran', 'quran')->name('quran');
 Route::inertia('/radio', 'radio')->name('radio');
 Route::inertia('/settings', 'settings')->name('settings');
 Route::inertia('/wird', 'wird')->name('wird');
+
+Route::get('/verify-email/{id}/{hash}', [ReadingVerificationController::class, 'verify'])
+    ->middleware(['signed', 'throttle:10,1'])->name('verification.verify');

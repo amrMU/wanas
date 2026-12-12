@@ -8,6 +8,7 @@ import {
     useState,
     type ReactNode,
 } from 'react';
+import { useReading } from '@/contexts/ReadingContext';
 import { useAdhan } from '@/contexts/AdhanContext';
 import { useRadio } from '@/contexts/RadioContext';
 import { QuranPlayer, type QuranPlaybackStatus } from '@/lib/QuranPlayer';
@@ -17,6 +18,13 @@ import { getQuran } from '@/services/quranApi';
 import type { QuranLibrary, QuranVerse } from '@/types/quran';
 
 function useQuranState(enabled: boolean) {
+    const reading = useReading();
+    const readingRef = useRef(reading);
+    readingRef.current = reading;
+    const browse = reading.snapshot?.positions.find(
+        (item) => item.stream === 'browse',
+    );
+    const userId = reading.snapshot?.user.id;
     const [library, setLibrary] = useState<QuranLibrary | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [attempt, setAttempt] = useState(0);
@@ -26,24 +34,21 @@ function useQuranState(enabled: boolean) {
     const [turn, setTurn] = useState(0);
     const [notice, setNotice] = useState('');
     const [query, setQuery] = useState('');
-    const [restored, setRestored] = useState(false);
     const player = useRef<QuranPlayer | null>(null);
     const turnAudio = useRef<HTMLAudioElement | null>(null);
     const { isPlaying: adhanPlaying } = useAdhan();
     const { setRecitationActive } = useRadio();
 
     useEffect(() => {
-        const saved = readQuranPosition();
-        setPage(saved.page);
-        setSelectedId(saved.verseId);
-        setRestored(true);
-    }, []);
-
-    useEffect(() => {
-        if (restored && !writeQuranPosition({ page, verseId: selectedId })) {
-            setNotice('تعذر حفظ الموضع تلقائيًا على هذا الجهاز.');
+        if (userId) {
+            setPage(browse?.page ?? 1);
+            setSelectedId(browse?.verse_id ?? null);
+        } else {
+            const saved = readQuranPosition();
+            setPage(saved.page);
+            setSelectedId(saved.verseId);
         }
-    }, [restored, page, selectedId]);
+    }, [userId, browse?.revision, browse?.page, browse?.verse_id]);
 
     useEffect(() => {
         if (!enabled) return;
@@ -70,6 +75,9 @@ function useQuranState(enabled: boolean) {
             (verse, turned) => {
                 setPage(verse.page);
                 setSelectedId(verse.id);
+                readingRef.current.position('listen', verse.page, verse.id);
+                if (!readingRef.current.snapshot)
+                    writeQuranPosition({ page: verse.page, verseId: verse.id });
                 if (turned) setTurn((value) => value + 1);
             },
             setStatus,
@@ -123,6 +131,9 @@ function useQuranState(enabled: boolean) {
             setTurn((value) => value + 1);
         }
         setPage(next);
+        readingRef.current.position('browse', next, verseId);
+        if (!readingRef.current.snapshot)
+            writeQuranPosition({ page: next, verseId });
     }
 
     function select(verse: QuranVerse) {
@@ -143,6 +154,13 @@ function useQuranState(enabled: boolean) {
         }
     }
     function bookmark() {
+        if (reading.snapshot) {
+            reading.position('browse', page, selectedId);
+            setNotice(
+                'طلب حفظ الموضع مسجّل؛ تابع حالة المزامنة في الورد اليومي.',
+            );
+            return;
+        }
         try {
             localStorage.setItem(
                 'wanas.quran.bookmark.v1',
@@ -171,6 +189,15 @@ function useQuranState(enabled: boolean) {
         goToPage,
         toggle,
         bookmark,
+        resumeListening: () => {
+            const position = reading.snapshot?.positions.find(
+                (item) => item.stream === 'listen',
+            );
+            const verse = library?.verses.find(
+                (item) => item.id === position?.verse_id,
+            );
+            if (verse) player.current?.play(verse.id);
+        },
     };
 }
 
