@@ -36,6 +36,9 @@
     }
 }
 @media (max-width: 800px) {
+    .wn-home-bottom {
+        grid-template-columns: 1fr;
+    }
     .wn-app {
         grid-template-columns: 64px minmax(0, 1fr);
     }
