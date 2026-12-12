@@ -58,6 +58,10 @@ export default function FirstRunSetup() {
                     ? 'تم اعتماد موقع الصلاة. راجع نتيجة اختبار الإشعار، ثم اضغط «ابدأ استخدام وَنَس».'
                     : 'تعذر تحديد الموقع تلقائيًا. يمكنك البحث عنه أو اختياره على الخريطة من الإعدادات.',
             );
+        } catch {
+            setMessage(
+                'تعذر إكمال الإعداد. يمكنك المتابعة الآن وضبط الموقع والإشعارات من الإعدادات.',
+            );
         } finally {
             setBusy(false);
         }
@@ -197,7 +201,7 @@ export default function FirstRunSetup() {
                     <button
                         type="button"
                         className="btn wn-btn-outline"
-                        disabled={busy || saving}
+                        disabled={saving}
                         onClick={() => void finish()}
                     >
                         {settings.location
