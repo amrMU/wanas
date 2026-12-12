@@ -26,7 +26,7 @@ export class ReadingApi {
     ): Promise<T> {
         if (this.origin === null)
             throw new ReadingApiError(
-                'عنوان سيرفر المزامنة غير مضبوط لنسخة سطح المكتب. اضبط WANAS_SYNC_URL على عنوان الموقع المركزي.',
+                'خدمة الحسابات غير مُعدّة في هذه النسخة بعد. يُرجى مراجعة إعداد التطبيق.',
                 503,
             );
         const base = this.origin
@@ -37,7 +37,7 @@ export class ReadingApi {
             !['localhost', '127.0.0.1'].includes(base.hostname)
         )
             throw new ReadingApiError(
-                'سيرفر المزامنة يجب أن يستخدم HTTPS لحماية الحساب.',
+                'تعذر الاتصال بخدمة الحسابات بأمان. يُرجى مراجعة إعداد التطبيق.',
                 503,
             );
         const response = await fetch(new URL(path, base), {
@@ -75,7 +75,7 @@ export class ReadingApi {
             throw new ReadingApiError(
                 errors
                     ? Object.values(errors).flat().join(' ')
-                    : (result?.message ?? 'تعذرت المزامنة. حاول مجددًا.'),
+                    : (result?.message ?? 'تعذر تحديث قراءاتك. حاول مجددًا.'),
                 response.status,
             );
         }

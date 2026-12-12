@@ -216,7 +216,7 @@ function useReadingState() {
             await client.sync();
             if (client.profile?.pending.length)
                 throw new Error(
-                    'توجد تغييرات غير متزامنة. زامنها أولًا قبل تسجيل الخروج.',
+                    'بعض قراءاتك محفوظة على هذا الجهاز فقط. اتصل بالإنترنت واضغط «تحديث قراءاتي» قبل تسجيل الخروج.',
                 );
             await api.logout(client.device.session!.token);
             await client.signOut();

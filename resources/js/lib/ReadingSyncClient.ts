@@ -182,7 +182,7 @@ export class ReadingSyncClient {
             this.error =
                 error instanceof Error
                     ? error.message
-                    : 'تعذر الاتصال بالسيرفر. التغييرات المحلية تنتظر المزامنة.';
+                    : 'تعذر الاتصال الآن. قراءاتك محفوظة على هذا الجهاز وستُضاف إلى حسابك عند عودة الاتصال.';
             this.conflict =
                 error instanceof ReadingApiError && error.status === 409;
         } finally {
