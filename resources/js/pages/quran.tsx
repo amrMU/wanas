@@ -1,8 +1,15 @@
 import { Fragment, useEffect } from 'react';
+import { Link } from '@inertiajs/react';
+import { useReading } from '@/contexts/ReadingContext';
+import { wird } from '@/routes';
 import { useQuran } from '@/hooks/useQuran';
 import PageTopbar from './components/PageTopbar';
 import QuranSearch from './components/QuranSearch';
 import QuranAyah from './components/QuranAyah';
+import {
+    QuranDivisionMarker,
+    QuranMarkersGuide,
+} from './components/QuranMarkers';
 
 const labels = {
     stopped: 'اختر آية أو استمع من بداية الصفحة.',
@@ -14,6 +21,7 @@ const labels = {
 
 export default function Quran() {
     const quran = useQuran();
+    const reading = useReading();
     const active = ['playing', 'loading', 'interrupted'].includes(quran.status);
     useEffect(() => {
         if (quran.selectedId !== null)
@@ -75,6 +83,17 @@ export default function Quran() {
                                     />{' '}
                                     {active ? 'إيقاف التلاوة' : 'استماع'}
                                 </button>
+                                {reading.snapshot?.positions.some(
+                                    (item) => item.stream === 'listen',
+                                ) && (
+                                    <button
+                                        type="button"
+                                        className="btn wn-btn-outline mt-2 w-100"
+                                        onClick={quran.resumeListening}
+                                    >
+                                        استكمال آخر استماع محفوظ
+                                    </button>
+                                )}
                                 <div className="wn-caption mt-2" role="status">
                                     {labels[quran.status]}
                                 </div>
@@ -132,6 +151,18 @@ export default function Quran() {
                                 aria-label={`صفحة ${quran.page}`}
                             >
                                 <div className="wn-reader-inner">
+                                    {quran.verses[0] && (
+                                        <div className="wn-quran-page-section">
+                                            الجزء{' '}
+                                            {quran.verses[0].juz.toLocaleString(
+                                                'ar-EG',
+                                            )}
+                                            {' · '}الحزب{' '}
+                                            {Math.ceil(
+                                                quran.verses[0].hizbQuarter / 4,
+                                            ).toLocaleString('ar-EG')}
+                                        </div>
+                                    )}
                                     <div className="wn-quran-text" dir="rtl">
                                         {quran.verses.map((verse, index) => (
                                             <Fragment key={verse.id}>
@@ -143,6 +174,9 @@ export default function Quran() {
                                                         {verse.surahName}
                                                     </h2>
                                                 )}
+                                                <QuranDivisionMarker
+                                                    verse={verse}
+                                                />
                                                 <QuranAyah
                                                     verse={verse}
                                                     selected={
@@ -188,6 +222,72 @@ export default function Quran() {
                                     التالية
                                 </button>
                             </nav>
+                            <QuranMarkersGuide />
+                            <section className="wn-card mt-3">
+                                <h2 className="wn-title">تسجيل القراءة</h2>
+                                {reading.khatma ? (
+                                    <>
+                                        <p className="wn-caption">
+                                            الختمة: {reading.khatma.title}.
+                                            التصفح والاستماع لا يضيفان صفحات
+                                            للورد.
+                                        </p>
+                                        <button
+                                            className="btn wn-btn"
+                                            type="button"
+                                            disabled={
+                                                reading.working ||
+                                                reading.khatma.pages.some(
+                                                    (item) =>
+                                                        item.page ===
+                                                        quran.page,
+                                                )
+                                            }
+                                            onClick={() =>
+                                                void reading.complete(
+                                                    quran.page,
+                                                )
+                                            }
+                                        >
+                                            {reading.khatma.pages.some(
+                                                (item) =>
+                                                    item.page === quran.page,
+                                            )
+                                                ? 'هذه الصفحة مسجّلة كمقروءة'
+                                                : `تمت قراءة الصفحة ${quran.page.toLocaleString('ar-EG')}`}
+                                        </button>
+                                        <p
+                                            role="status"
+                                            className="wn-caption mt-2"
+                                        >
+                                            {reading.syncing
+                                                ? 'جارٍ المزامنة…'
+                                                : reading.pending
+                                                  ? 'محفوظ على الجهاز وبانتظار المزامنة.'
+                                                  : 'لا توجد تغييرات قراءة بانتظار المزامنة.'}
+                                        </p>
+                                    </>
+                                ) : (
+                                    <p>
+                                        سجّل الدخول وأنشئ ختمة لتسجيل إنجاز
+                                        القراءة.
+                                    </p>
+                                )}
+                                <Link
+                                    className="wn-text-link"
+                                    href={wird.url()}
+                                >
+                                    إدارة الورد والحساب
+                                </Link>
+                                {reading.error && (
+                                    <p
+                                        role="alert"
+                                        className="text-warning mt-2"
+                                    >
+                                        {reading.error}
+                                    </p>
+                                )}
+                            </section>
                             <button
                                 className="btn wn-btn mt-3"
                                 onClick={quran.bookmark}
