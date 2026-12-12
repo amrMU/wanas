@@ -64,7 +64,18 @@ export function QuranSajdaMarker() {
 export function QuranMarkersGuide() {
     return (
         <details className="wn-card mt-3 wn-quran-guide">
-            <summary className="wn-title">دليل علامات المصحف</summary>
+            <summary className="wn-title">
+                <span className="wn-section-icon">
+                    <i className="bi bi-info-circle" aria-hidden="true" />
+                </span>
+                <span>
+                    دليل علامات المصحف<small>افهم العلامة، واقرأ باطمئنان</small>
+                </span>
+                <i
+                    className="bi bi-chevron-down wn-disclosure-arrow"
+                    aria-hidden="true"
+                />
+            </summary>
             <p className="wn-caption mt-3">
                 اضغط على علامة السجدة أو تقسيم الحزب داخل الصفحة لمعرفة معناها.
                 علامات الوقف الموجودة داخل النص تساعدك على اختيار موضع التوقف

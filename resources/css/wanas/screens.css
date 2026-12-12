@@ -1411,3 +1411,255 @@
 .wn-quran-guide dd {
     margin-inline-start: 0;
 }
+
+.wn-reading-explainer {
+    display: flex;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--wn-border, #dce3da);
+    border-radius: 18px;
+    margin-bottom: 20px;
+    background: var(--wn-card-bg, #f4f7ef);
+    color: var(--wn-text, #334a3c);
+}
+.wn-reading-explainer > i {
+    font-size: 26px;
+    color: #66845d;
+}
+.wn-reading-explainer p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.wn-reading-account {
+    margin-bottom: 16px;
+}
+.wn-reading-account > summary {
+    cursor: pointer;
+    padding: 10px 0;
+}
+.wn-journey {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 26px;
+    color: #fff9e9;
+    background:
+        radial-gradient(ellipse at 10% 10%, #64836955, transparent 55%),
+        linear-gradient(135deg, #1c3a32, #315844);
+    box-shadow: 0 16px 40px #15342820;
+}
+.wn-journey::before {
+    content: '';
+    position: absolute;
+    inset: auto -70px -140px auto;
+    width: 340px;
+    height: 340px;
+    border: 1px solid #ead9a926;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px #ead9a90a,
+        0 0 0 70px #ead9a90a;
+    pointer-events: none;
+}
+.wn-journey-top,
+.wn-journey-total-heading,
+.wn-journey-total-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+.wn-journey-top {
+    font-size: 13px;
+    color: #dddfc7;
+    position: relative;
+}
+.wn-journey-status {
+    font-size: 11px;
+    padding: 5px 10px;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    border-radius: 30px;
+}
+.wn-journey-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 32px 0;
+    position: relative;
+}
+.wn-journey-eyebrow {
+    color: #dbc999;
+    font-size: 13px;
+}
+.wn-journey-main h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 10px 0;
+    color: inherit;
+}
+.wn-journey-main p {
+    color: #e0e7db;
+    line-height: 1.8;
+}
+.wn-journey-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-radius: 13px;
+    padding: 13px 18px;
+    background: #efdfb3;
+    color: #243e31;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+.wn-journey-cta:hover {
+    background: #fff0c9;
+    color: #183325;
+}
+.wn-journey-cta span {
+    font-size: 12px;
+    font-weight: 400;
+}
+.wn-journey-ring {
+    width: 162px;
+    height: 162px;
+    flex-shrink: 0;
+    padding: 7px;
+    border-radius: 50%;
+    background: conic-gradient(#e9d6a2 var(--reading-angle), #ffffff1a 0);
+}
+.wn-journey-ring > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #294b3c;
+}
+.wn-journey-ring strong {
+    font-size: 46px;
+    line-height: 1.2;
+}
+.wn-journey-ring span {
+    color: #eee4cc;
+    font-size: 12px;
+}
+.wn-journey-ring small {
+    margin-top: 8px;
+    color: #c2d5bd;
+    font-size: 11px;
+}
+.wn-journey-total {
+    position: relative;
+    padding: 20px;
+    border: 1px solid #ffffff21;
+    background: #112a242b;
+    border-radius: 16px;
+}
+.wn-journey-total-heading span {
+    color: #bccdbc;
+    font-size: 12px;
+}
+.wn-journey-total-heading h3 {
+    font-size: 17px;
+    color: inherit;
+    margin: 5px 0;
+}
+.wn-journey-total-heading > strong {
+    color: #ead8a7;
+    font-size: 25px;
+}
+.wn-journey-track {
+    margin: 14px 0;
+    height: 7px;
+    border-radius: 20px;
+    background: #ffffff16;
+    overflow: hidden;
+}
+.wn-journey-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #9eb791, #ecdaac);
+    transition: width 0.3s;
+}
+.wn-journey-total-caption {
+    color: #d3dfce;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+.wn-journey-switch {
+    display: block;
+    position: relative;
+    margin-top: 18px;
+    font-size: 13px;
+}
+.wn-journey-switch select {
+    margin-top: 8px;
+}
+.wn-reading-settings > summary {
+    cursor: pointer;
+    padding-block: 8px;
+}
+.wn-reading-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+.wn-reading-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 8px;
+    border: 1px solid #80977660;
+    border-radius: 13px;
+    background: transparent;
+    color: inherit;
+}
+.wn-reading-presets button.is-selected {
+    border-color: #66845d;
+    background: #66845d20;
+    box-shadow: inset 0 0 0 1px #66845d;
+}
+.wn-reading-presets strong {
+    font-size: 23px;
+}
+.wn-reading-presets span {
+    font-size: 11px;
+}
+@media (max-width: 600px) {
+    .wn-journey {
+        padding: 20px;
+    }
+    .wn-journey-main {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .wn-journey-top {
+        flex-wrap: wrap;
+    }
+    .wn-journey-ring {
+        width: 140px;
+        height: 140px;
+    }
+    .wn-reading-presets {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wn-journey-track > span,
+    .wn-journey-cta {
+        transition: none;
+    }
+}

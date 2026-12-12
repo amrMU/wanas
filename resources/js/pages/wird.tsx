@@ -1,13 +1,13 @@
-import { Link } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useAdhan } from '@/contexts/AdhanContext';
-import { useEffect } from 'react';
 import { useReading } from '@/contexts/ReadingContext';
-import { useQuranPlayback } from '@/contexts/QuranContext';
 import { khatmaProgress } from '@/types/reading';
-import { quran } from '@/routes';
+import ReadingJourney from './components/ReadingJourney';
 import ReadingAccount from './components/ReadingAccount';
 import PageTopbar from './components/PageTopbar';
+import ReadingTimePicker, {
+    formatReadingTime,
+} from './components/ReadingTimePicker';
 
 export default function Wird() {
     const reading = useReading();
@@ -34,11 +34,8 @@ export default function Wird() {
             },
         });
         if (success)
-            setNotice(
-                'تم حفظ إعداد التذكير على الجهاز، تابع حالة المزامنة أعلاه.',
-            );
+            setNotice('تم حفظ اختيارك على الجهاز. سيُضاف إلى حسابك عند الاتصال.');
     }
-    const mushaf = useQuranPlayback();
     const [title, setTitle] = useState('ختمتي');
     const [goal, setGoal] = useState(4);
     const [start, setStart] = useState(1);
@@ -63,247 +60,303 @@ export default function Wird() {
         if (success) {
             reading.selectKhatma(id);
             setNotice(
-                'تم حفظ الختمة على الجهاز، وستظهر على أجهزتك بعد المزامنة.',
+                'ختمتك جاهزة على هذا الجهاز. ستظهر على أجهزتك الأخرى بعد اكتمال حفظها في حسابك.',
             );
         }
     }
     return (
         <>
             <PageTopbar title="الورد اليومي" />
-            <div className="wn-content">
+            <div className="wn-content wn-reading-page">
                 <header className="wn-page-heading">
                     <div>
-                        <h1>وردك وختماتك</h1>
+                        <span className="wn-page-eyebrow">
+                            مساحة للسكينة، كل يوم
+                        </span>
+                        <h1>ورد اليوم، وأثر يدوم</h1>
                         <p className="wn-muted">
-                            إنجازك هو الصفحات التي تؤكد قراءتها بنفسك، ومستقل عن
-                            التصفح والاستماع.
+                            خطوة صغيرة كل يوم، تقرّبك من ختمة كاملة.
                         </p>
                     </div>
                 </header>
-                <ReadingAccount />
+                <div className="wn-reading-explainer">
+                    <i className="bi bi-book" aria-hidden="true" />
+                    <div>
+                        <strong>ختمة واحدة، وورد يتجدد كل يوم</strong>
+                        <p>
+                            الختمة هي رحلتك لقراءة القرآن. وردك هو عدد الصفحات
+                            التي تقرؤها اليوم منها؛ كل صفحة تؤكد قراءتها تُضاف
+                            لهدف اليوم ولتقدّم الختمة معًا.
+                        </p>
+                    </div>
+                </div>
+                {reading.snapshot && !reading.snapshot.requires_verification ? (
+                    <details className="wn-reading-account">
+                        <summary>حسابي وحفظ القراءة</summary>
+                        <ReadingAccount />
+                    </details>
+                ) : (
+                    <ReadingAccount />
+                )}
                 {reading.snapshot &&
                     !reading.snapshot.requires_verification && (
                         <>
-                            {khatma && progress && (
-                                <section className="wn-card wn-wird-summary mb-3 wn-form">
-                                    <label
-                                        className="form-label"
-                                        htmlFor="active-khatma"
-                                    >
-                                        الختمة المختارة
-                                    </label>
-                                    <select
-                                        id="active-khatma"
-                                        className="form-select mb-3"
-                                        value={khatma.id}
-                                        onChange={(event) =>
-                                            reading.selectKhatma(
-                                                event.target.value,
-                                            )
+                            {khatma && progress && <ReadingJourney />}
+                            <div className="wn-reading-settings-grid">
+                                <details className="wn-card wn-form mb-3 wn-reading-settings">
+                                    <summary className="wn-title">
+                                        <span className="wn-section-icon">
+                                            <i
+                                                className="bi bi-bell"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                        <span>
+                                            تذكير بالورد
+                                            <small>
+                                                {reminderEnabled
+                                                    ? `كل يوم · ${formatReadingTime(reminderTime)}`
+                                                    : 'موعد ثابت لعادتك الجميلة'}
+                                            </small>
+                                        </span>
+                                        <i
+                                            className="bi bi-chevron-down wn-disclosure-arrow"
+                                            aria-hidden="true"
+                                        />
+                                    </summary>
+                                    <form
+                                        onSubmit={(event) =>
+                                            void saveReminder(event)
                                         }
                                     >
-                                        {reading.snapshot.khatmas.map(
-                                            (item) => (
-                                                <option
-                                                    key={item.id}
-                                                    value={item.id}
-                                                >
-                                                    {item.title}
-                                                </option>
-                                            ),
-                                        )}
-                                    </select>
-                                    <h2 className="wn-title">{khatma.title}</h2>
-                                    <p>
-                                        قرأت اليوم{' '}
-                                        {progress.today.toLocaleString('ar-EG')}{' '}
-                                        من هدف{' '}
-                                        {khatma.daily_goal.toLocaleString(
-                                            'ar-EG',
-                                        )}{' '}
-                                        صفحات · المتبقي اليوم{' '}
-                                        {progress.remainingToday.toLocaleString(
-                                            'ar-EG',
-                                        )}
-                                    </p>
-                                    <div
-                                        className="wn-progress mb-2"
-                                        role="progressbar"
-                                        aria-label="إنجاز الختمة المؤكد"
-                                        aria-valuemin={0}
-                                        aria-valuemax={progress.total}
-                                        aria-valuenow={progress.completed}
-                                    >
-                                        <div
-                                            className="wn-progress-fill"
-                                            style={{
-                                                width: `${(100 * progress.completed) / progress.total}%`,
-                                            }}
-                                        />
-                                    </div>
-                                    <p className="wn-caption">
-                                        إجمالي الختمة: {progress.completed} /{' '}
-                                        {progress.total} صفحة · توقيت اليوم:{' '}
-                                        {khatma.timezone}
-                                    </p>
-                                    {progress.next ? (
-                                        <Link
-                                            className="btn wn-btn"
-                                            href={quran.url()}
-                                            onClick={() =>
-                                                mushaf.goToPage(progress.next!)
+                                        <label className="wn-reminder-toggle">
+                                            <span>
+                                                <strong>
+                                                    تذكيري بورد اليوم
+                                                </strong>
+                                                <small>
+                                                    يصلك التذكير إذا بقيت صفحات
+                                                    لم تقرأها.
+                                                </small>
+                                            </span>
+                                            <input
+                                                type="checkbox"
+                                                role="switch"
+                                                checked={reminderEnabled}
+                                                onChange={(event) =>
+                                                    setReminderEnabled(
+                                                        event.target.checked,
+                                                    )
+                                                }
+                                            />
+                                        </label>
+                                        <ReadingTimePicker
+                                            value={reminderTime}
+                                            onChange={setReminderTime}
+                                            disabled={
+                                                !reminderEnabled ||
+                                                reading.working
                                             }
+                                        />
+                                        <button
+                                            className="btn wn-btn"
+                                            disabled={reading.working}
                                         >
-                                            متابعة الورد من الصفحة{' '}
-                                            {progress.next.toLocaleString(
-                                                'ar-EG',
-                                            )}
-                                        </Link>
-                                    ) : (
-                                        <p role="status">
-                                            اكتملت الختمة. تقبّل الله منك.
+                                            حفظ التذكير
+                                        </button>
+                                    </form>
+                                    <p className="wn-caption mt-3">
+                                        <i
+                                            className="bi bi-info-circle"
+                                            aria-hidden="true"
+                                        />{' '}
+                                        حسب توقيت جهازك (
+                                        {
+                                            Intl.DateTimeFormat().resolvedOptions()
+                                                .timeZone
+                                        }
+                                        ). أبقِ الموقع مفتوحًا أو التطبيق يعمل في
+                                        الخلفية لتصلك التنبيهات.
+                                    </p>
+                                    {notificationError && (
+                                        <p
+                                            className="text-warning"
+                                            role="alert"
+                                        >
+                                            {notificationError}
                                         </p>
                                     )}
-                                </section>
-                            )}
-                            <section className="wn-card wn-form mb-3">
-                                <h2 className="wn-title">تذكير الورد اليومي</h2>
-                                <form
-                                    onSubmit={(event) =>
-                                        void saveReminder(event)
-                                    }
+                                </details>
+                                <details
+                                    className="wn-card wn-form mb-3 wn-reading-settings"
+                                    open={khatma ? undefined : true}
                                 >
-                                    <label className="d-block my-2">
-                                        <input
-                                            type="checkbox"
-                                            checked={reminderEnabled}
-                                            onChange={(event) =>
-                                                setReminderEnabled(
-                                                    event.target.checked,
-                                                )
-                                            }
-                                        />{' '}
-                                        تذكيري إذا لم أُكمل هدف القراءة اليوم
-                                    </label>
-                                    <label className="d-block mb-2">
-                                        وقت التذكير
-                                        <input
-                                            className="form-control"
-                                            type="time"
-                                            required
-                                            value={reminderTime}
-                                            onChange={(event) =>
-                                                setReminderTime(
-                                                    event.target.value,
-                                                )
-                                            }
+                                    <summary className="wn-title">
+                                        <span className="wn-section-icon">
+                                            <i
+                                                className="bi bi-journal-plus"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                        <span>
+                                            {khatma
+                                                ? 'إنشاء ختمة جديدة'
+                                                : 'إعداد ختمتك الأولى'}
+                                            <small>
+                                                خطّة قراءة على قدر وقتك
+                                            </small>
+                                        </span>
+                                        <i
+                                            className="bi bi-chevron-down wn-disclosure-arrow"
+                                            aria-hidden="true"
                                         />
-                                    </label>
-                                    <button
-                                        className="btn wn-btn"
-                                        disabled={reading.working}
-                                    >
-                                        حفظ التذكير
-                                    </button>
-                                </form>
-                                <p className="wn-caption mt-2">
-                                    التوقيت:{' '}
-                                    {
-                                        Intl.DateTimeFormat().resolvedOptions()
-                                            .timeZone
-                                    }
-                                    . التذكير يعمل أثناء فتح الموقع أو بقاء
-                                    تطبيق سطح المكتب قيد التشغيل في الخلفية.
-                                    إغلاق المتصفح بالكامل يحتاج دعم Web Push
-                                    لاحقًا؛ الخروج الكامل من التطبيق يوقف التذكير.
-                                </p>
-                                {notificationError && (
-                                    <p className="text-warning" role="alert">
-                                        {notificationError}
+                                    </summary>
+                                    <p className="wn-muted mt-3">
+                                        اختر وردًا يناسب يومك، وسنتابع تقدّمك في
+                                        الختمة تلقائيًا.
                                     </p>
-                                )}
-                            </section>
-                            <section className="wn-card wn-form mb-3">
-                                <h2 className="wn-title">إنشاء ختمة جديدة</h2>
-                                <form onSubmit={(event) => void create(event)}>
-                                    <label className="d-block mb-2">
-                                        اسم الختمة
-                                        <input
-                                            className="form-control"
-                                            required
-                                            maxLength={120}
-                                            value={title}
-                                            onChange={(event) =>
-                                                setTitle(event.target.value)
-                                            }
-                                        />
-                                    </label>
-                                    <div className="row g-2 mb-3">
-                                        <label className="col-sm-4">
-                                            من صفحة
-                                            <input
-                                                className="form-control"
-                                                type="number"
-                                                required
-                                                min={1}
-                                                max={end}
-                                                value={start}
-                                                onChange={(event) =>
-                                                    setStart(
-                                                        Number(
-                                                            event.target.value,
-                                                        ),
-                                                    )
-                                                }
-                                            />
-                                        </label>
-                                        <label className="col-sm-4">
-                                            إلى صفحة
-                                            <input
-                                                className="form-control"
-                                                type="number"
-                                                required
-                                                min={start}
-                                                max={604}
-                                                value={end}
-                                                onChange={(event) =>
-                                                    setEnd(
-                                                        Number(
-                                                            event.target.value,
-                                                        ),
-                                                    )
-                                                }
-                                            />
-                                        </label>
-                                        <label className="col-sm-4">
-                                            هدف الصفحات يوميًا
-                                            <input
-                                                className="form-control"
-                                                type="number"
-                                                required
-                                                min={1}
-                                                max={604}
-                                                value={goal}
-                                                onChange={(event) =>
-                                                    setGoal(
-                                                        Number(
-                                                            event.target.value,
-                                                        ),
-                                                    )
-                                                }
-                                            />
-                                        </label>
-                                    </div>
-                                    <button
-                                        className="btn wn-btn"
-                                        disabled={reading.working}
+                                    <form
+                                        onSubmit={(event) => void create(event)}
                                     >
-                                        بدء الختمة
-                                    </button>
-                                </form>
-                            </section>
+                                        <label className="d-block mb-2">
+                                            اسم الختمة
+                                            <input
+                                                className="form-control"
+                                                required
+                                                maxLength={120}
+                                                value={title}
+                                                onChange={(event) =>
+                                                    setTitle(event.target.value)
+                                                }
+                                            />
+                                        </label>
+                                        <div
+                                            className="wn-reading-presets"
+                                            aria-label="اختيار الورد اليومي"
+                                        >
+                                            {[2, 4, 10, 20].map((pages) => (
+                                                <button
+                                                    type="button"
+                                                    key={pages}
+                                                    aria-pressed={
+                                                        goal === pages
+                                                    }
+                                                    className={
+                                                        goal === pages
+                                                            ? 'is-selected'
+                                                            : ''
+                                                    }
+                                                    onClick={() =>
+                                                        setGoal(pages)
+                                                    }
+                                                >
+                                                    <strong>
+                                                        {pages.toLocaleString(
+                                                            'ar-EG',
+                                                        )}
+                                                    </strong>
+                                                    <span>صفحات يوميًا</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                        <p className="wn-caption">
+                                            بهذا الورد، تحتاج حوالي{' '}
+                                            {Math.ceil(
+                                                (end - start + 1) /
+                                                    Math.max(1, goal),
+                                            ).toLocaleString('ar-EG')}{' '}
+                                            يومًا لإتمام النطاق المختار، حسب
+                                            التزامك اليومي.
+                                        </p>
+                                        <details className="wn-reading-advanced">
+                                            <summary>
+                                                <i
+                                                    className="bi bi-sliders"
+                                                    aria-hidden="true"
+                                                />{' '}
+                                                تخصيص الصفحات والهدف اليومي
+                                            </summary>
+                                            <p className="wn-caption mt-2">
+                                                الافتراضي ختمة كاملة من الصفحة ١
+                                                إلى ٦٠٤. عدّل النطاق إذا كنت بدأت
+                                                القراءة بالفعل.
+                                            </p>
+                                            <div className="row g-2 mb-3">
+                                                <label className="col-sm-4">
+                                                    من صفحة
+                                                    <input
+                                                        className="form-control"
+                                                        type="number"
+                                                        required
+                                                        min={1}
+                                                        max={end}
+                                                        value={start}
+                                                        onChange={(event) =>
+                                                            setStart(
+                                                                Number(
+                                                                    event.target
+                                                                        .value,
+                                                                ),
+                                                            )
+                                                        }
+                                                    />
+                                                </label>
+                                                <label className="col-sm-4">
+                                                    إلى صفحة
+                                                    <input
+                                                        className="form-control"
+                                                        type="number"
+                                                        required
+                                                        min={start}
+                                                        max={604}
+                                                        value={end}
+                                                        onChange={(event) =>
+                                                            setEnd(
+                                                                Number(
+                                                                    event.target
+                                                                        .value,
+                                                                ),
+                                                            )
+                                                        }
+                                                    />
+                                                </label>
+                                                <label className="col-sm-4">
+                                                    وردك اليومي · عدد الصفحات
+                                                    <input
+                                                        className="form-control"
+                                                        type="number"
+                                                        required
+                                                        min={1}
+                                                        max={604}
+                                                        value={goal}
+                                                        onChange={(event) =>
+                                                            setGoal(
+                                                                Number(
+                                                                    event.target
+                                                                        .value,
+                                                                ),
+                                                            )
+                                                        }
+                                                    />
+                                                </label>
+                                            </div>
+                                        </details>
+                                        <button
+                                            className="btn wn-btn"
+                                            disabled={reading.working}
+                                        >
+                                            ابدأ الختمة
+                                        </button>
+                                    </form>
+                                </details>
+                            </div>
                         </>
                     )}
+                {reading.error && (
+                    <p role="alert" className="alert alert-warning">
+                        {reading.error}
+                    </p>
+                )}
                 {notice && (
                     <p role="status" className="wn-caption">
                         {notice}

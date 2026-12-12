@@ -1,0 +1,938 @@
+/* Reading spaces share a quiet surface, clear actions and compact controls. */
+.wn-reading-page,
+.wn-mushaf-page {
+    max-width: 1280px;
+    margin-inline: auto;
+}
+.wn-page-eyebrow {
+    display: block;
+    color: var(--wn-muted);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+}
+.wn-reading-page .wn-page-heading h1,
+.wn-mushaf-page .wn-page-heading h1 {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+.wn-reading-page .wn-reading-explainer {
+    background: var(--wn-soft);
+    color: var(--wn-ink);
+    border-color: var(--wn-line);
+    border-inline-start: 3px solid var(--wn-gold);
+}
+.wn-reading-account {
+    border: 1px solid var(--wn-line);
+    border-radius: 16px;
+    padding: 4px 18px;
+    background: var(--wn-surface);
+}
+.wn-reading-account > summary {
+    font-size: 13px;
+    color: var(--wn-muted);
+}
+.wn-reading-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+.wn-reading-settings-grid .wn-card {
+    border: 1px solid var(--wn-line);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 6px 24px #173b3105;
+}
+.wn-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--wn-soft);
+    color: var(--wn-brand);
+    font-size: 20px;
+}
+.wn-reading-settings > summary,
+.wn-quran-guide > summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    list-style: none;
+    margin: 0;
+    color: var(--wn-ink);
+    font-size: 16px;
+}
+.wn-reading-settings > summary::-webkit-details-marker,
+.wn-quran-guide > summary::-webkit-details-marker {
+    display: none;
+}
+.wn-reading-settings > summary small,
+.wn-quran-guide > summary small {
+    display: block;
+    color: var(--wn-muted);
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 5px;
+    line-height: 1.7;
+}
+.wn-disclosure-arrow {
+    margin-inline-start: auto;
+    font-size: 12px;
+    color: var(--wn-muted);
+    transition: transform 0.2s;
+}
+.wn-reading-settings[open] > summary .wn-disclosure-arrow,
+.wn-quran-guide[open] > summary .wn-disclosure-arrow {
+    transform: rotate(180deg);
+}
+.wn-reading-settings[open] > summary {
+    padding-bottom: 20px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--wn-line);
+}
+.wn-reading-settings .form-control {
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--wn-background);
+    color: var(--wn-ink);
+    border-color: var(--wn-line);
+    margin-top: 7px;
+}
+.wn-reading-settings label {
+    font-size: 13px;
+}
+.wn-reading-settings form > .wn-btn {
+    width: 100%;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 14px;
+}
+.wn-reminder-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 20px 0;
+}
+.wn-reminder-toggle small {
+    display: block;
+    color: var(--wn-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 5px;
+}
+.wn-reminder-toggle input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 30px;
+    background: var(--wn-line);
+    cursor: pointer;
+    position: relative;
+    border: 1px solid var(--wn-muted);
+}
+.wn-reminder-toggle input::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 3px;
+    left: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px #0002;
+    transition: transform 0.2s;
+}
+.wn-reminder-toggle input:checked {
+    background: var(--wn-brand);
+    border-color: var(--wn-brand);
+}
+.wn-reminder-toggle input:checked::after {
+    transform: translateX(18px);
+}
+.wn-time-picker {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.wn-time-picker legend {
+    float: none;
+    font-size: 12px;
+    color: var(--wn-muted);
+    margin-bottom: 12px;
+}
+.wn-time-picker:disabled {
+    opacity: 0.5;
+}
+.wn-time-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.wn-time-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 13px 5px;
+    border: 1px solid var(--wn-line);
+    border-radius: 13px;
+    background: var(--wn-surface);
+    color: var(--wn-ink);
+}
+.wn-time-presets button i {
+    font-size: 22px;
+    color: var(--wn-brand);
+}
+.wn-time-presets button span {
+    font-size: 11px;
+}
+.wn-time-presets button strong {
+    font-size: 11px;
+    font-weight: 600;
+}
+.wn-time-presets button[aria-pressed='true'] {
+    background: var(--wn-soft);
+    border-color: var(--wn-brand);
+    box-shadow: inset 0 0 0 1px var(--wn-brand);
+}
+.wn-time-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    padding: 14px;
+    background: var(--wn-background);
+    border-radius: 14px;
+}
+.wn-time-custom > span {
+    font-size: 11px;
+    color: var(--wn-muted);
+}
+.wn-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 23px;
+    font-weight: 700;
+}
+.wn-time-digits select {
+    appearance: none;
+    border: 1px solid var(--wn-line);
+    border-radius: 9px;
+    padding: 7px 10px;
+    text-align: center;
+    background: var(--wn-surface);
+    color: var(--wn-ink);
+    cursor: pointer;
+    font: inherit;
+    width: 62px;
+}
+.wn-time-period {
+    display: flex;
+    border: 1px solid var(--wn-line);
+    border-radius: 9px;
+    overflow: hidden;
+}
+.wn-time-period button {
+    border: 0;
+    font-size: 11px;
+    padding: 9px;
+    background: var(--wn-surface);
+    color: var(--wn-muted);
+}
+.wn-time-period button[aria-pressed='true'] {
+    background: var(--wn-brand);
+    color: var(--wn-surface);
+}
+.wn-reading-advanced {
+    background: var(--wn-background);
+    padding: 14px;
+    border-radius: 13px;
+    margin-top: 18px;
+}
+.wn-reading-advanced > summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--wn-brand);
+}
+.wn-reading-presets button {
+    border-color: var(--wn-line);
+    background: var(--wn-background);
+}
+.wn-reading-presets button.is-selected {
+    background: var(--wn-soft);
+    border-color: var(--wn-brand);
+    box-shadow: inset 0 0 0 1px var(--wn-brand);
+}
+.wn-mushaf-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 13px 18px;
+    border: 1px solid var(--wn-line);
+    background: var(--wn-surface);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+.wn-mushaf-toolbar > span {
+    font-size: 14px;
+    color: var(--wn-brand);
+}
+.wn-mushaf-toolbar small {
+    color: var(--wn-muted);
+    font-size: 11px;
+}
+.wn-mushaf-controls,
+.wn-mushaf-controls > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.wn-mushaf-controls > div {
+    border-inline-end: 1px solid var(--wn-line);
+    padding-inline-end: 12px;
+}
+.wn-mushaf-controls span {
+    font-size: 11px;
+    color: var(--wn-muted);
+}
+.wn-mushaf-controls button {
+    border: 0;
+    border-radius: 8px;
+    padding: 7px 10px;
+    background: var(--wn-soft);
+    color: var(--wn-brand);
+    font-size: 12px;
+    min-height: 36px;
+}
+.wn-mushaf-controls button:disabled {
+    opacity: 0.4;
+}
+.wn-mushaf-page .wn-reader-grid {
+    align-items: start;
+    gap: 24px;
+}
+.wn-mushaf-page .wn-reader-tools .wn-card {
+    border-radius: 20px;
+    border: 1px solid var(--wn-line);
+    padding: 20px;
+    box-shadow: none;
+}
+.wn-tool-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.wn-tool-heading .wn-title {
+    font-size: 15px;
+    margin: 0;
+}
+.wn-mushaf-page .wn-reader-tools .btn {
+    border-radius: 12px;
+    font-size: 13px;
+    padding: 11px;
+}
+.wn-mushaf-page .form-select,
+.wn-mushaf-page .form-control {
+    border-color: var(--wn-line);
+    background-color: var(--wn-background);
+    color: var(--wn-ink);
+    border-radius: 11px;
+}
+.wn-mushaf-page .wn-reader-paper {
+    border-radius: 20px;
+    padding: 12px;
+    background: linear-gradient(135deg, #faf6e9, #fffdf5);
+    border: 1px solid #dbcda9;
+    box-shadow: 0 12px 38px #5e4e2910;
+}
+.wn-mushaf-page .wn-reader-inner {
+    border: 1px solid #dbcca6;
+    outline: 1px solid #dbcca6;
+    outline-offset: 4px;
+    border-radius: 10px;
+    padding: 24px 25px;
+}
+.wn-mushaf-page .wn-quran-page-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ded3b9;
+    color: #776344;
+    font-size: 12px;
+}
+.wn-mushaf-page .wn-quran-text {
+    color: #293b30;
+    line-height: 2.3;
+}
+.wn-mushaf-page .wn-surah-title {
+    background: #efeadb;
+    border: 1px solid #d9c9a0;
+    border-radius: 30px;
+    padding: 5px 22px;
+    font-size: 23px;
+    margin: 12px auto 22px;
+    max-width: 360px;
+}
+.wn-mushaf-page .wn-quran-marker {
+    font-family: var(--bs-body-font-family);
+    font-size: 12px;
+    color: #5e603f;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.wn-mushaf-page .wn-quran-marker > summary {
+    list-style: none;
+    cursor: pointer;
+    border: 1px solid #d9c9a0;
+    border-radius: 30px;
+    display: inline-block;
+    padding: 3px 12px;
+    background: #eee8d4;
+    line-height: 1.8;
+}
+.wn-mushaf-page .wn-quran-marker > summary::-webkit-details-marker {
+    display: none;
+}
+.wn-mushaf-page .wn-quran-marker[open] {
+    border: 1px solid #d9c9a0;
+    background: #f3efdf;
+    padding: 12px 15px;
+    border-radius: 14px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 2;
+}
+.wn-mushaf-page .wn-quran-marker[open] > summary {
+    border-color: transparent;
+    padding: 0;
+    background: transparent;
+    font-weight: 700;
+}
+.wn-mushaf-page .wn-quran-division {
+    text-align: center;
+    margin: 18px 0;
+}
+.wn-mushaf-page .wn-quran-sajda {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 3px 5px;
+}
+.wn-mushaf-page .wn-quran-sajda[open] {
+    display: block;
+    margin: 14px 0;
+}
+.wn-mushaf-page .wn-reader-footer {
+    font-size: 15px;
+    color: #89744e;
+    margin-top: 25px;
+}
+.wn-mushaf-page .wn-reader-pagination {
+    border: 1px solid var(--wn-line);
+    padding: 10px 14px;
+    margin: 16px 0;
+    border-radius: 15px;
+    background: var(--wn-surface);
+}
+.wn-mushaf-page .wn-reader-pagination .btn {
+    border: 0;
+    font-size: 12px;
+    color: var(--wn-brand);
+    border-radius: 9px;
+    background: var(--wn-soft);
+}
+.wn-reading-dock {
+    padding: 22px;
+    border-radius: 20px;
+    background: var(--wn-surface);
+    border: 1px solid var(--wn-line);
+    box-shadow: 0 8px 28px #173b3108;
+    margin-top: 18px;
+}
+.wn-reading-dock-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.wn-reading-dock-heading h2 {
+    font-size: 16px;
+    margin: 0 0 5px;
+    color: var(--wn-ink);
+}
+.wn-reading-dock-heading p {
+    margin: 0;
+    color: var(--wn-muted);
+    font-size: 12px;
+}
+.wn-dock-count {
+    margin-inline-start: auto;
+    color: var(--wn-brand);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+}
+.wn-dock-count small {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--wn-muted);
+}
+.wn-dock-track {
+    height: 5px;
+    background: var(--wn-soft);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0 12px;
+}
+.wn-dock-track span {
+    display: block;
+    height: 100%;
+    background: var(--wn-brand);
+    border-radius: inherit;
+}
+.wn-dock-action {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 12px;
+}
+.wn-dock-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    font-size: 11px;
+    color: var(--wn-muted);
+}
+.wn-dock-footer a {
+    color: var(--wn-brand);
+}
+.wn-dock-feedback {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--wn-soft);
+    color: var(--wn-brand);
+    font-size: 12px;
+    margin: 12px 0 0;
+}
+.wn-mushaf-page .wn-quran-guide {
+    border: 1px solid var(--wn-line);
+    border-radius: 20px;
+    padding: 22px;
+}
+.wn-quran-guide dl {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) 2fr;
+    gap: 0 16px;
+    margin-top: 20px;
+}
+.wn-quran-guide dt,
+.wn-quran-guide dd {
+    border-bottom: 1px solid var(--wn-line);
+    padding: 12px 0;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+.wn-quran-guide dt {
+    color: var(--wn-brand);
+    font-weight: 600;
+}
+.wn-quran-guide dd {
+    color: var(--wn-muted);
+}
+.wn-bookmark-action {
+    display: block;
+    margin-inline: auto;
+    border-radius: 30px;
+    font-size: 12px;
+}
+.wn-mushaf-page.is-focused .wn-reader-grid {
+    grid-template-columns: 1fr;
+    max-width: 900px;
+    margin-inline: auto;
+}
+.wn-mushaf-page.is-focused .wn-reader-tools {
+    display: none;
+}
+.wn-reading-page button:focus-visible,
+.wn-mushaf-page button:focus-visible,
+.wn-time-picker select:focus-visible,
+.wn-reading-page summary:focus-visible,
+.wn-mushaf-page summary:focus-visible {
+    outline: 3px solid var(--wn-gold);
+    outline-offset: 4px;
+}
+@media (max-width: 1000px) {
+    .wn-reading-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .wn-mushaf-toolbar {
+        align-items: start;
+        padding: 12px;
+    }
+    .wn-mushaf-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .wn-mushaf-page .wn-reader-inner {
+        padding: 18px 12px;
+    }
+    .wn-reading-settings-grid .wn-card,
+    .wn-reading-dock,
+    .wn-mushaf-page .wn-quran-guide {
+        padding: 18px;
+    }
+    .wn-quran-guide dl {
+        grid-template-columns: 100px 1fr;
+        gap: 0 12px;
+    }
+    .wn-time-custom {
+        justify-content: center;
+    }
+    .wn-time-custom > span {
+        width: 100%;
+        text-align: center;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wn-reminder-toggle input::after,
+    .wn-disclosure-arrow {
+        transition: none;
+    }
+}
+
+.wn-mushaf-tool > summary {
+    list-style: none;
+    cursor: pointer;
+    margin: 0;
+}
+.wn-mushaf-tool > summary::-webkit-details-marker {
+    display: none;
+}
+.wn-mushaf-tool[open] > summary {
+    margin-bottom: 20px;
+}
+.wn-mushaf-tool > summary::after {
+    content: '+';
+    margin-inline-start: auto;
+    color: var(--wn-muted);
+}
+.wn-mushaf-tool[open] > summary::after {
+    content: '−';
+}
+@media (max-width: 600px) {
+    .wn-mushaf-page .wn-page-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .wn-mushaf-page .wn-page-heading > div {
+        width: 100%;
+    }
+    .wn-mushaf-page .wn-reader-tools {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .wn-mushaf-page .wn-reader-tools .wn-card {
+        padding: 14px;
+    }
+    .wn-tool-heading .wn-title {
+        font-size: 14px;
+    }
+}
+
+.wn-account-card {
+    border: 1px solid var(--wn-line);
+    border-radius: 24px;
+    padding: 28px;
+    background: var(--wn-surface);
+    box-shadow: 0 8px 30px #173b3107;
+}
+.wn-account-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.wn-account-heading .wn-title {
+    font-size: 21px;
+    margin: 0 0 7px;
+    color: var(--wn-ink);
+}
+.wn-account-heading p {
+    font-size: 12px;
+    color: var(--wn-muted);
+    margin: 0;
+    line-height: 1.9;
+}
+.wn-account-benefits {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 15px;
+    background: var(--wn-soft);
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+.wn-account-benefits span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--wn-brand);
+}
+.wn-account-benefits span + span {
+    border-inline-start: 1px solid var(--wn-line);
+    padding-inline-start: 12px;
+}
+.wn-account-tabs {
+    display: flex;
+    gap: 5px;
+    max-width: 460px;
+    padding: 5px;
+    background: var(--wn-background);
+    border-radius: 13px;
+    margin-bottom: 22px;
+}
+.wn-account-tabs button {
+    flex: 1;
+    padding: 11px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--wn-muted);
+    background: transparent;
+    font-size: 13px;
+}
+.wn-account-tabs button[aria-pressed='true'] {
+    background: var(--wn-surface);
+    color: var(--wn-brand);
+    font-weight: 700;
+    box-shadow: 0 2px 7px #173b3110;
+}
+.wn-account-form {
+    max-width: 580px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.wn-account-form > label {
+    display: block;
+    font-size: 12px;
+    color: var(--wn-ink);
+}
+.wn-account-form .form-control {
+    border-radius: 12px;
+    border-color: var(--wn-line);
+    background: var(--wn-background);
+    color: var(--wn-ink);
+    padding: 12px 14px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+.wn-account-form small {
+    display: block;
+    color: var(--wn-muted);
+    margin-top: 7px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+.wn-account-password-control,
+.wn-account-submit {
+    grid-column: 1 / -1;
+}
+.wn-account-password-control button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 11px;
+    color: var(--wn-brand);
+}
+.wn-account-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 12px;
+}
+.wn-account-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background: var(--wn-background);
+    border: 1px solid var(--wn-line);
+    border-radius: 16px;
+    margin-bottom: 18px;
+}
+.wn-account-avatar {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: var(--wn-brand);
+    background: var(--wn-soft);
+    border: 1px solid var(--wn-line);
+    border-radius: 17px;
+    font-size: 26px;
+}
+.wn-account-profile > div {
+    min-width: 0;
+}
+.wn-account-profile strong,
+.wn-account-profile span[dir],
+.wn-account-profile small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+.wn-account-profile strong {
+    color: var(--wn-ink);
+    font-size: 16px;
+}
+.wn-account-profile span[dir] {
+    color: var(--wn-muted);
+    font-size: 12px;
+    margin: 5px 0;
+    text-align: start;
+}
+.wn-account-profile small {
+    color: var(--wn-muted);
+    font-size: 11px;
+    text-align: start;
+}
+.wn-account-save-status {
+    display: flex;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 15px;
+    background: var(--wn-soft);
+    color: var(--wn-brand);
+    margin-block: 18px;
+}
+.wn-account-save-status > i {
+    font-size: 24px;
+}
+.wn-account-save-status strong {
+    font-size: 13px;
+}
+.wn-account-save-status p {
+    margin: 6px 0 0;
+    color: var(--wn-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+.wn-account-save-status.is-pending {
+    border-inline-start: 3px solid var(--wn-gold);
+}
+.wn-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.wn-account-actions .btn {
+    border-radius: 11px;
+    font-size: 12px;
+    padding: 10px 14px;
+}
+.wn-account-help {
+    margin-top: 18px;
+    color: var(--wn-muted);
+    font-size: 11px;
+}
+.wn-account-help summary {
+    cursor: pointer;
+}
+.wn-account-help p {
+    margin-top: 12px;
+}
+.wn-account-help .btn {
+    font-size: 12px;
+}
+.wn-account-verification,
+.wn-account-conflict {
+    padding: 18px;
+    border: 1px solid var(--wn-gold);
+    border-radius: 15px;
+    margin-block: 18px;
+    font-size: 13px;
+    color: var(--wn-ink);
+}
+.wn-account-verification p,
+.wn-account-conflict p {
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 10px;
+}
+.wn-account-conflict h3 {
+    font-size: 15px;
+}
+.wn-account-footnote {
+    display: flex;
+    align-items: start;
+    gap: 7px;
+    color: var(--wn-muted);
+    font-size: 10px;
+    line-height: 1.9;
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--wn-line);
+}
+.wn-account-feedback {
+    padding: 12px;
+    margin: 15px 0 0;
+    background: var(--wn-soft);
+    color: var(--wn-brand);
+    border-radius: 12px;
+    font-size: 12px;
+}
+@media (max-width: 600px) {
+    .wn-account-card {
+        padding: 20px;
+    }
+    .wn-account-heading {
+        align-items: start;
+    }
+    .wn-account-heading .wn-title {
+        font-size: 18px;
+    }
+    .wn-account-form {
+        grid-template-columns: 1fr;
+    }
+    .wn-account-benefits {
+        flex-direction: column;
+    }
+    .wn-account-benefits span + span {
+        border: 0;
+        padding: 0;
+    }
+    .wn-account-profile {
+        padding: 14px;
+    }
+}

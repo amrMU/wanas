@@ -8,6 +8,7 @@
 @import './wanas/components.css';
 @import './wanas/screens.css';
 @import './wanas/responsive.css';
+@import './wanas/reading.css';
 
 @source '../views';
 @source '../js';

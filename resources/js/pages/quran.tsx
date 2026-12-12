@@ -1,11 +1,10 @@
-import { Fragment, useEffect } from 'react';
-import { Link } from '@inertiajs/react';
+import { Fragment, useEffect, useState } from 'react';
 import { useReading } from '@/contexts/ReadingContext';
-import { wird } from '@/routes';
 import { useQuran } from '@/hooks/useQuran';
 import PageTopbar from './components/PageTopbar';
 import QuranSearch from './components/QuranSearch';
 import QuranAyah from './components/QuranAyah';
+import QuranReadingProgress from './components/QuranReadingProgress';
 import {
     QuranDivisionMarker,
     QuranMarkersGuide,
@@ -21,6 +20,8 @@ const labels = {
 
 export default function Quran() {
     const quran = useQuran();
+    const [fontSize, setFontSize] = useState(30);
+    const [focused, setFocused] = useState(false);
     const reading = useReading();
     const active = ['playing', 'loading', 'interrupted'].includes(quran.status);
     useEffect(() => {
@@ -32,12 +33,17 @@ export default function Quran() {
     return (
         <>
             <PageTopbar title="المصحف الكريم" />
-            <div className="wn-content">
+            <div
+                className={`wn-content wn-mushaf-page ${focused ? 'is-focused' : ''}`}
+            >
                 <header className="wn-page-heading">
                     <div>
+                        <span className="wn-page-eyebrow">
+                            بين يديك، باب للطمأنينة
+                        </span>
                         <h1>المصحف الكريم</h1>
                         <div className="wn-muted">
-                            اقرأ، وابحث، واستمع مع تقليب الصفحات تلقائيًا.
+                            صفحة تقرؤها بتأنٍّ، وخطوة تُضاف إلى ختمتك.
                         </div>
                     </div>
                     <span className="wn-chip">رواية حفص · النص العثماني</span>
@@ -66,10 +72,65 @@ export default function Quran() {
                     </div>
                 )}
                 {quran.library && (
+                    <div className="wn-mushaf-toolbar">
+                        <span>
+                            <i className="bi bi-book" aria-hidden="true" />{' '}
+                            {quran.verses[0]?.surahName}{' '}
+                            <small>
+                                · صفحة {quran.page.toLocaleString('ar-EG')}
+                            </small>
+                        </span>
+                        <div className="wn-mushaf-controls">
+                            <div role="group" aria-label="حجم خط المصحف">
+                                <button
+                                    type="button"
+                                    aria-label="تصغير خط المصحف"
+                                    disabled={fontSize <= 22}
+                                    onClick={() =>
+                                        setFontSize((value) => value - 2)
+                                    }
+                                >
+                                    أ−
+                                </button>
+                                <span>حجم الخط</span>
+                                <button
+                                    type="button"
+                                    aria-label="تكبير خط المصحف"
+                                    disabled={fontSize >= 42}
+                                    onClick={() =>
+                                        setFontSize((value) => value + 2)
+                                    }
+                                >
+                                    أ+
+                                </button>
+                            </div>
+                            <button
+                                type="button"
+                                aria-pressed={focused}
+                                onClick={() => setFocused(!focused)}
+                            >
+                                <i
+                                    className={`bi ${focused ? 'bi-layout-sidebar' : 'bi-arrows-fullscreen'}`}
+                                    aria-hidden="true"
+                                />{' '}
+                                {focused ? 'إظهار الأدوات' : 'قراءة هادئة'}
+                            </button>
+                        </div>
+                    </div>
+                )}
+                {quran.library && (
                     <div className="wn-reader-grid">
                         <aside className="wn-reader-tools wn-form">
-                            <section className="wn-card">
-                                <h2 className="wn-title mb-3">التلاوة</h2>
+                            <details className="wn-card wn-mushaf-tool">
+                                <summary className="wn-tool-heading">
+                                    <span className="wn-section-icon">
+                                        <i
+                                            className="bi bi-headphones"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                    <h2 className="wn-title">استمع وتدبّر</h2>
+                                </summary>
                                 <div className="form-label">القارئ</div>
                                 <p>مشاري راشد العفاسي</p>
                                 <button
@@ -101,9 +162,17 @@ export default function Quran() {
                                     تُظلّل الآية أثناء التلاوة، وتُقلب الصفحة تلقائيًا
                                     عند انتهائها.
                                 </p>
-                            </section>
-                            <section className="wn-card">
-                                <h2 className="wn-title mb-3">الانتقال</h2>
+                            </details>
+                            <details className="wn-card wn-mushaf-tool">
+                                <summary className="wn-tool-heading">
+                                    <span className="wn-section-icon">
+                                        <i
+                                            className="bi bi-search"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                    <h2 className="wn-title">إلى آية تحبها</h2>
+                                </summary>
                                 <label className="form-label" htmlFor="surah">
                                     السورة
                                 </label>
@@ -142,7 +211,7 @@ export default function Quran() {
                                     search={quran.search}
                                     onSelect={quran.select}
                                 />
-                            </section>
+                            </details>
                         </aside>
                         <div>
                             <article
@@ -163,7 +232,11 @@ export default function Quran() {
                                             ).toLocaleString('ar-EG')}
                                         </div>
                                     )}
-                                    <div className="wn-quran-text" dir="rtl">
+                                    <div
+                                        className="wn-quran-text"
+                                        dir="rtl"
+                                        style={{ fontSize }}
+                                    >
                                         {quran.verses.map((verse, index) => (
                                             <Fragment key={verse.id}>
                                                 {(index === 0 ||
@@ -205,6 +278,10 @@ export default function Quran() {
                                     }
                                     type="button"
                                 >
+                                    <i
+                                        className="bi bi-chevron-right"
+                                        aria-hidden="true"
+                                    />{' '}
                                     السابقة
                                 </button>
                                 <span className="wn-caption" aria-live="polite">
@@ -219,77 +296,17 @@ export default function Quran() {
                                     }
                                     type="button"
                                 >
-                                    التالية
+                                    التالية{' '}
+                                    <i
+                                        className="bi bi-chevron-left"
+                                        aria-hidden="true"
+                                    />
                                 </button>
                             </nav>
+                            <QuranReadingProgress />
                             <QuranMarkersGuide />
-                            <section className="wn-card mt-3">
-                                <h2 className="wn-title">تسجيل القراءة</h2>
-                                {reading.khatma ? (
-                                    <>
-                                        <p className="wn-caption">
-                                            الختمة: {reading.khatma.title}.
-                                            التصفح والاستماع لا يضيفان صفحات
-                                            للورد.
-                                        </p>
-                                        <button
-                                            className="btn wn-btn"
-                                            type="button"
-                                            disabled={
-                                                reading.working ||
-                                                reading.khatma.pages.some(
-                                                    (item) =>
-                                                        item.page ===
-                                                        quran.page,
-                                                )
-                                            }
-                                            onClick={() =>
-                                                void reading.complete(
-                                                    quran.page,
-                                                )
-                                            }
-                                        >
-                                            {reading.khatma.pages.some(
-                                                (item) =>
-                                                    item.page === quran.page,
-                                            )
-                                                ? 'هذه الصفحة مسجّلة كمقروءة'
-                                                : `تمت قراءة الصفحة ${quran.page.toLocaleString('ar-EG')}`}
-                                        </button>
-                                        <p
-                                            role="status"
-                                            className="wn-caption mt-2"
-                                        >
-                                            {reading.syncing
-                                                ? 'جارٍ المزامنة…'
-                                                : reading.pending
-                                                  ? 'محفوظ على الجهاز وبانتظار المزامنة.'
-                                                  : 'لا توجد تغييرات قراءة بانتظار المزامنة.'}
-                                        </p>
-                                    </>
-                                ) : (
-                                    <p>
-                                        سجّل الدخول وأنشئ ختمة لتسجيل إنجاز
-                                        القراءة.
-                                    </p>
-                                )}
-                                <Link
-                                    className="wn-text-link"
-                                    href={wird.url()}
-                                >
-                                    إدارة الورد والحساب
-                                </Link>
-                                {reading.error && (
-                                    <p
-                                        role="alert"
-                                        className="text-warning mt-2"
-                                    >
-                                        {reading.error}
-                                    </p>
-                                )}
-                            </section>
                             <button
-                                className="btn wn-btn mt-3"
+                                className="btn wn-btn-outline mt-3 wn-bookmark-action"
                                 onClick={quran.bookmark}
                                 type="button"
                             >
@@ -297,7 +314,7 @@ export default function Quran() {
                                     aria-hidden="true"
                                     className="bi bi-bookmark"
                                 />{' '}
-                                حفظ الموضع
+                                حفظ علامة للرجوع لاحقًا
                             </button>
                             <div className="wn-caption mt-2" role="status">
                                 {quran.notice}
