@@ -1371,3 +1371,43 @@
         animation: none;
     }
 }
+
+.wn-quran-page-section {
+    text-align: center;
+    color: #4e674b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.wn-quran-marker {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: right;
+    border: 1px solid #d5c79f;
+    border-radius: 8px;
+    margin-block: 12px;
+    padding: 8px 12px;
+    color: #3e513b;
+    background: #f5f0e2;
+}
+.wn-quran-marker summary,
+.wn-quran-guide summary {
+    cursor: pointer;
+}
+.wn-quran-marker summary:focus-visible,
+.wn-quran-guide summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.wn-quran-marker p {
+    margin-block: 10px;
+}
+.wn-quran-sajda {
+    border-inline-start: 4px solid #9b793e;
+}
+.wn-quran-guide dt {
+    margin-top: 12px;
+}
+.wn-quran-guide dd {
+    margin-inline-start: 0;
+}

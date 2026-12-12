@@ -7,6 +7,11 @@ export interface QuranVerse {
     text: string;
     searchText: string;
     audio: string;
+    juz: number;
+    hizbQuarter: number;
+    sajda: boolean;
+    startsJuz: boolean;
+    startsHizbQuarter: boolean;
 }
 export interface QuranLibrary {
     verses: QuranVerse[];

@@ -10,10 +10,10 @@ use UnexpectedValueException;
 
 class QuranLibrary
 {
-    /** @return array{verses: list<array{id: int, surah: int, surahName: string, ayah: int, page: int, text: string, searchText: string, audio: string}>} */
+    /** @return array{verses: list<array{id: int, surah: int, surahName: string, ayah: int, page: int, text: string, searchText: string, audio: string, juz: int, hizbQuarter: int, sajda: bool, startsJuz: bool, startsHizbQuarter: bool}>} */
     public function get(): array
     {
-        return Cache::remember('quran-library:v1:'.hash('sha256', config('services.quran.url').config('services.quran.audio_url')), now()->addDays(7), function (): array {
+        return Cache::remember('quran-library:v2:'.hash('sha256', config('services.quran.url').config('services.quran.audio_url')), now()->addDays(7), function (): array {
             $uthmani = $this->edition('quran-uthmani');
             $simple = $this->edition('quran-simple-clean');
             $verses = [];
@@ -27,7 +27,8 @@ class QuranLibrary
                 }
 
                 $pages[$verse['page']] = true;
-                $verses[] = [...$verse, 'searchText' => $search['text'], 'audio' => rtrim(config('services.quran.audio_url'), '/').'/'.$verse['id'].'.mp3'];
+                $previous = $uthmani[$index - 1] ?? null;
+                $verses[] = [...$verse, 'startsJuz' => $previous === null || $previous['juz'] !== $verse['juz'], 'startsHizbQuarter' => $previous === null || $previous['hizbQuarter'] !== $verse['hizbQuarter'], 'searchText' => $search['text'], 'audio' => rtrim(config('services.quran.audio_url'), '/').'/'.$verse['id'].'.mp3'];
             }
 
             if (count($pages) !== 604) {
@@ -38,7 +39,7 @@ class QuranLibrary
         });
     }
 
-    /** @return list<array{id: int, surah: int, surahName: string, ayah: int, page: int, text: string}> */
+    /** @return list<array{id: int, surah: int, surahName: string, ayah: int, page: int, text: string, juz: int, hizbQuarter: int, sajda: bool}> */
     private function edition(string $edition): array
     {
         $response = Http::baseUrl(config('services.quran.url'))->acceptJson()
@@ -60,7 +61,11 @@ class QuranLibrary
                 if (($ayah['number'] ?? null) !== count($verses) + 1 || ($ayah['numberInSurah'] ?? null) !== $index + 1 || ! is_int($ayah['page'] ?? null) || $ayah['page'] < 1 || $ayah['page'] > 604 || ! is_string($ayah['text'] ?? null) || trim($ayah['text']) === '') {
                     throw new UnexpectedValueException('Invalid Quran verse.');
                 }
-                $verses[] = ['id' => $ayah['number'], 'surah' => $surah['number'], 'surahName' => $surah['name'], 'ayah' => $ayah['numberInSurah'], 'page' => $ayah['page'], 'text' => $ayah['text']];
+                $sajda = $ayah['sajda'] ?? null;
+                if (! is_int($ayah['juz'] ?? null) || $ayah['juz'] < 1 || $ayah['juz'] > 30 || ! is_int($ayah['hizbQuarter'] ?? null) || $ayah['hizbQuarter'] < 1 || $ayah['hizbQuarter'] > 240 || ($sajda !== false && (! is_array($sajda) || ! is_int($sajda['id'] ?? null) || $sajda['id'] < 1 || $sajda['id'] > 15 || ! is_bool($sajda['recommended'] ?? null) || ! is_bool($sajda['obligatory'] ?? null)))) {
+                    throw new UnexpectedValueException('Invalid Quran markers.');
+                }
+                $verses[] = ['id' => $ayah['number'], 'surah' => $surah['number'], 'surahName' => $surah['name'], 'ayah' => $ayah['numberInSurah'], 'page' => $ayah['page'], 'text' => $ayah['text'], 'juz' => $ayah['juz'], 'hizbQuarter' => $ayah['hizbQuarter'], 'sajda' => is_array($sajda)];
             }
         }
         if (count($verses) !== 6236) {

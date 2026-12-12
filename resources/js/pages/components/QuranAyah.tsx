@@ -1,5 +1,6 @@
 import type { QuranVerse } from '@/types/quran';
 import { quranVersePresentation } from '@/lib/quran';
+import { QuranSajdaMarker } from './QuranMarkers';
 
 export default function QuranAyah({
     verse,
@@ -41,6 +42,7 @@ export default function QuranAyah({
                     </span>
                 </span>
             </span>{' '}
+            {verse.sajda && <QuranSajdaMarker />}
         </>
     );
 }

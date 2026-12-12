@@ -10,6 +10,11 @@ import type { QuranVerse } from '@/types/quran';
 function verse(overrides: Partial<QuranVerse> = {}): QuranVerse {
     return {
         id: 2,
+        juz: 1,
+        hizbQuarter: 1,
+        sajda: false,
+        startsJuz: false,
+        startsHizbQuarter: false,
         surah: 1,
         surahName: 'الفاتحة',
         ayah: 2,
@@ -79,6 +84,11 @@ it('displays the Baqarah basmala separately and keeps Alif Lam Meem as verse one
 
 it('keeps the numbered Fatihah basmala and the basmala inside Naml verse thirty intact', () => {
     const fatihah = verse({
+        juz: 1,
+        hizbQuarter: 1,
+        sajda: false,
+        startsJuz: false,
+        startsHizbQuarter: false,
         surah: 1,
         ayah: 1,
         text: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',

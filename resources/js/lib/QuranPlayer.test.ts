@@ -19,6 +19,11 @@ function playerFixture(pages = [1, 1, 2]) {
     const verses: QuranVerse[] = pages.map((page, index) => ({
         id: index + 1,
         page,
+        juz: 1,
+        hizbQuarter: 1,
+        sajda: false,
+        startsJuz: false,
+        startsHizbQuarter: false,
         surah: 1,
         surahName: 'اختبار',
         ayah: index + 1,
