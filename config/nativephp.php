@@ -8,14 +8,14 @@ return [
      * It is used to determine if the app needs to be updated.
      * Increment this value every time you release a new version of your app.
      */
-    'version' => env('NATIVEPHP_APP_VERSION', '1.0.0'),
+    'version' => env('NATIVEPHP_APP_VERSION', '1.0.2'),
 
     /**
      * The ID of your application. This should be a unique identifier
      * usually in the form of a reverse domain name.
      * For example: com.nativephp.app
      */
-    'app_id' => env('NATIVEPHP_APP_ID', 'com.nativephp.app'),
+    'app_id' => env('NATIVEPHP_APP_ID', 'com.wanas.desktop'),
 
     /**
      * If your application allows deep linking, you can specify the scheme
@@ -26,12 +26,12 @@ return [
      * This would allow you to open your application using a URL like:
      * nativephp://some/path
      */
-    'deeplink_scheme' => env('NATIVEPHP_DEEPLINK_SCHEME'),
+    'deeplink_scheme' => env('NATIVEPHP_DEEPLINK_SCHEME', 'wanas'),
 
     /**
      * The author of your application.
      */
-    'author' => env('NATIVEPHP_APP_AUTHOR'),
+    'author' => env('NATIVEPHP_APP_AUTHOR', 'Amr Mohamed'),
 
     /**
      * The copyright notice for your application.
@@ -41,7 +41,7 @@ return [
     /**
      * The description of your application.
      */
-    'description' => env('NATIVEPHP_APP_DESCRIPTION', 'An awesome app built with NativePHP'),
+    'description' => env('NATIVEPHP_APP_DESCRIPTION', 'Wanas — your daily companion for prayer, Quran and remembrance'),
 
     /**
      * The Website of your application.
@@ -70,6 +70,14 @@ return [
      * You may use wildcards to match multiple keys.
      */
     'cleanup_env_keys' => [
+        'DB_*',
+        'DATABASE_URL',
+        'CACHE_STORE',
+        'REDIS_*',
+        'MAIL_PASSWORD',
+        'MAIL_USERNAME',
+        '*_TOKEN',
+        '*_API_KEY',
         'AWS_*',
         'AZURE_*',
         'GITHUB_*',
@@ -95,6 +103,17 @@ return [
         'build',
         'temp',
         'content',
+        '.env.*',
+        '.agents',
+        '.github',
+        '.claude',
+        '.cursor',
+        '.junie',
+        '.mcp.json',
+        'tests',
+        'public/hot',
+        'public/storage',
+        'bootstrap/cache/config.php',
         'node_modules',
         '*/tests',
     ],
@@ -108,7 +127,7 @@ return [
          * updater will only work when your application is bundled
          * for production.
          */
-        'enabled' => env('NATIVEPHP_UPDATER_ENABLED', true),
+        'enabled' => env('NATIVEPHP_UPDATER_ENABLED', false),
 
         /**
          * Whether an available update is downloaded automatically. Set this

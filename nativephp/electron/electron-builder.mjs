@@ -137,6 +137,7 @@ export default {
         schemes: [deepLinkProtocol],
     },
     mac: {
+        identity: process.env.NATIVEPHP_MAC_SIGNING_IDENTITY || '-',
         entitlementsInherit: 'build/entitlements.mac.plist',
         artifactName: appName + '-${version}-${arch}.${ext}',
         extendInfo: {

@@ -9,7 +9,8 @@
         "test": "vp test resources/js",
         "check": "vp check",
         "check:fix": "vp check --fix",
-        "types:check": "tsc --noEmit"
+        "types:check": "tsc --noEmit",
+        "desktop:build:mac": "npm run build && APP_NAME=Wanas APP_ENV=production APP_DEBUG=false CACHE_STORE=file CSC_IDENTITY_AUTO_DISCOVERY=false php artisan native:build mac arm64 --no-interaction"
     },
     "dependencies": {
         "@inertiajs/react": "^3.0.0",

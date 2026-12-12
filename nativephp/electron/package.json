@@ -1,9 +1,9 @@
 {
-    "name": "wanas-dev",
-    "version": "1.0.0",
-    "description": "An awesome app built with NativePHP",
+    "name": "wanas",
+    "version": "1.0.2",
+    "description": "Wanas \u2014 your daily companion for prayer, Quran and remembrance",
     "main": "./out/main/index.js",
-    "author": null,
+    "author": "Amr Mohamed",
     "homepage": "https://nativephp.com",
     "type": "module",
     "engines": {
